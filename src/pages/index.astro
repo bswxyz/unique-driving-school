@@ -1,0 +1,573 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CallButtons from '../components/CallButtons.astro';
+import TrustBadges from '../components/TrustBadges.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import LanguageBand from '../components/LanguageBand.astro';
+import ReviewStrip from '../components/ReviewStrip.astro';
+import MapBlock from '../components/MapBlock.astro';
+import CTASection from '../components/CTASection.astro';
+import FAQ from '../components/FAQ.astro';
+import Icon from '../components/Icon.astro';
+import {
+  site,
+  telHref,
+  emailHref,
+  directionsHref,
+  fullAddress,
+} from '../data/site';
+import {
+  localBusiness,
+  organization,
+  webSite,
+  person,
+  faqPage,
+} from '../lib/schema';
+
+const title = 'Driving School in Woodside, Queens | Unique Driving School';
+const description =
+  'NYS-licensed driving school in Woodside, Queens. 5-hour class, defensive driving & road-test lessons in English, Nepali, Hindi, Tibetan & more. Open 7 days.';
+
+const cards = [
+  {
+    service: site.services[0],
+    tag: 'Required for road test',
+    featured: true,
+    features: ['Issues your official MV-278', 'About 5 hours', 'Offered in your language'],
+  },
+  {
+    service: site.services[1],
+    features: ['10% insurance cut for 3 years', 'Reduce up to 4 points toward a suspension', 'NYS-approved (PIRP)'],
+  },
+  {
+    service: site.services[2],
+    features: ['Beginner to road-test ready', '5, 10 & 15-lesson packages', 'Calm, patient instructors'],
+  },
+  {
+    service: {
+      slug: 'driving-lessons',
+      label: 'Learner Permit Help',
+      title: 'Learner Permit Test Help',
+      summary: 'New to driving? We help you study and pass the written permit test so you can start behind the wheel.',
+      icon: 'route',
+    },
+    features: ['Study the NY driver’s manual', 'Practice the written test', 'Guidance in your language'],
+  },
+];
+
+const whyUs = [
+  {
+    icon: 'certificate',
+    title: 'Licensed & certified',
+    text: `A New York State–licensed driving school (DMV #${site.license.number}) with a state-certified lead instructor. You’re learning the right way, from the start.`,
+  },
+  {
+    icon: 'language',
+    title: 'Taught in your language',
+    text: 'English, Hindi, Urdu, Nepali, Bengali, Bhutanese (Dzongkha) and Tibetan — including a NYS-certified Tibetan instructor. No language barrier.',
+  },
+  {
+    icon: 'user',
+    title: 'Patient with first-timers',
+    text: 'Many of our students have never driven before. We go at your pace, calmly, until you feel confident and ready.',
+  },
+  {
+    icon: 'clock',
+    title: 'Open 7 days, 9 to 9',
+    text: 'Early mornings, evenings and weekends. Book lessons around work and family — every day of the week.',
+  },
+];
+
+const steps = [
+  {
+    n: '1',
+    title: 'Get your learner permit',
+    text: 'Pass the written test (16+). We help you study the NY driver’s manual in your language so you pass the first time.',
+  },
+  {
+    n: '2',
+    title: 'Take the 5-hour class',
+    text: 'New York requires this class before your road test. We run it and issue your MV-278 completion certificate.',
+  },
+  {
+    n: '3',
+    title: 'Lessons & road test',
+    text: 'Practice behind the wheel with a patient instructor, then get ready to take your NYS road test with confidence.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Where is Unique Driving School located?',
+    a: `We’re at ${fullAddress}, in Woodside, Queens — and we serve Woodside, Jackson Heights, Elmhurst and the wider Queens area.`,
+  },
+  {
+    q: 'What languages do you teach driving in?',
+    a: 'We teach in English, Hindi, Urdu, Nepali, Bengali, Bhutanese (Dzongkha) and Tibetan, including a New York State–certified Tibetan instructor.',
+  },
+  {
+    q: 'Are you open on weekends?',
+    a: 'Yes. We’re open 7 days a week, from 9:00 AM to 9:00 PM, so you can book lessons around work and family.',
+  },
+  {
+    q: 'Do I need the 5-hour class before my road test?',
+    a: 'In New York, you must complete the 5-hour pre-licensing course before your road test, unless you finished an approved high-school or college driver-education program. We run the class and issue your MV-278 certificate.',
+  },
+];
+
+const jsonLd = [
+  localBusiness(),
+  organization(),
+  webSite(),
+  person(),
+  faqPage(faqs),
+];
+---
+<BaseLayout title={title} description={description} path="/" jsonLd={jsonLd}>
+  <!-- HERO -->
+  <section class="home-hero">
+    <div class="container hero-grid">
+      <div class="hero-main">
+        <p class="eyebrow eyebrow--light">NYS-Licensed Driving School · DMV #{site.license.number}</p>
+        <h1>Driving lessons in Woodside, Queens — in the language you speak.</h1>
+        <p class="lead hero-lead">
+          Patient, New York State–certified driving instruction for Woodside, Jackson
+          Heights &amp; Elmhurst — in English, Nepali, Hindi, Tibetan, Urdu, Bengali &amp;
+          Dzongkha. Get your permit, pass your road test, and drive with confidence.
+        </p>
+        <div class="hero-cta-row">
+          <CallButtons />
+          <a class="btn btn--ghost-light btn--lg" href="#courses">View courses</a>
+        </div>
+        <ul class="hero-points">
+          <li><Icon name="check" size={17} /> 5-Hour class + MV-278 certificate</li>
+          <li><Icon name="check" size={17} /> Defensive driving — 10% insurance cut</li>
+          <li><Icon name="check" size={17} /> Open 7 days · 9 AM–9 PM</li>
+        </ul>
+      </div>
+
+      <aside class="hero-card" aria-label="License and hours">
+        <div class="seal">
+          <Icon name="certificate" size={26} />
+          <span>
+            <strong>New York State</strong>
+            DMV Licensed · #{site.license.number}
+          </span>
+        </div>
+        <dl class="hero-facts">
+          <div>
+            <dt><Icon name="clock" size={18} /> Hours</dt>
+            <dd class="tnums">7 days a week · 9 AM – 9 PM</dd>
+          </div>
+          <div>
+            <dt><Icon name="pin" size={18} /> Location</dt>
+            <dd>{fullAddress}</dd>
+          </div>
+          <div>
+            <dt><Icon name="user" size={18} /> Instructor</dt>
+            <dd>{site.owner.name} — NYS Certified</dd>
+          </div>
+        </dl>
+        <ul class="hero-langs" aria-label="Languages we teach">
+          {site.languages.map((l) => (
+            <li lang={l.code} dir={l.code === 'ur' ? 'rtl' : undefined}>{l.native}</li>
+          ))}
+        </ul>
+        <p class="hero-price muted">New students welcome · Call for current pricing</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- TRUST BADGES -->
+  <section class="section-tight trust-section">
+    <div class="container">
+      <TrustBadges />
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" id="courses">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow">Courses &amp; lessons</p>
+        <h2>Everything you need to get licensed</h2>
+        <p class="lead">From your first permit to your road test — one local school, taught in your language.</p>
+      </div>
+      <div class="services-grid">
+        {cards.map((c) => <ServiceCard service={c.service} features={c.features} tag={c.tag} featured={c.featured} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="section on-tint">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow">Why choose us</p>
+        <h2>The most trusted driving school in the neighborhood</h2>
+      </div>
+      <div class="why-grid">
+        {whyUs.map((w) => (
+          <div class="why-card reveal">
+            <span class="why-icon"><Icon name={w.icon} size={24} /></span>
+            <h3>{w.title}</h3>
+            <p>{w.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- LANGUAGE BAND -->
+  <LanguageBand />
+
+  <!-- HOW IT WORKS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow">How it works</p>
+        <h2>Three simple steps to your license</h2>
+      </div>
+      <ol class="steps-grid">
+        {steps.map((s) => (
+          <li class="step-card reveal">
+            <span class="step-n">{s.n}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <ReviewStrip />
+
+  <!-- MAP + NAP -->
+  <section class="section" id="visit">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow">Visit us</p>
+        <h2>Find us in Woodside, Queens</h2>
+      </div>
+      <div class="visit-grid">
+        <MapBlock />
+        <div class="visit-info card">
+          <h3 class="visit-name">{site.name}</h3>
+          <address class="visit-address">
+            <a class="visit-line" href={directionsHref} target="_blank" rel="noopener">
+              <Icon name="pin" size={19} /> <span>{fullAddress}</span>
+            </a>
+            <a class="visit-line" href={telHref}>
+              <Icon name="phone" size={19} /> <span class="tnums">{site.phone.display}</span>
+            </a>
+            <a class="visit-line" href={emailHref}>
+              <Icon name="mail" size={19} /> <span>{site.email}</span>
+            </a>
+            <span class="visit-line">
+              <Icon name="clock" size={19} /> <span class="tnums">{site.hours.display}</span>
+            </span>
+          </address>
+          <CallButtons class="visit-cta" />
+          <p class="muted visit-serves">
+            Serving Woodside, Jackson Heights, Elmhurst &amp; Queens.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <FAQ items={faqs} title="Common questions" />
+
+  <!-- FINAL CTA -->
+  <CTASection
+    eyebrow="Start today"
+    title="Ready to get behind the wheel?"
+    text="Call or message us — we’ll answer your questions in your language and help you book your first class or lesson."
+  />
+</BaseLayout>
+
+<style>
+  /* HERO */
+  .home-hero {
+    position: relative;
+    background:
+      radial-gradient(1100px 460px at 78% -10%, rgba(245, 165, 36, 0.16), transparent 60%),
+      linear-gradient(165deg, var(--navy-800) 0%, var(--navy-950) 100%);
+    color: var(--ink-on-navy-soft);
+    padding-block: clamp(2.5rem, 1.8rem + 3.5vw, 4.75rem);
+  }
+  .hero-grid {
+    display: grid;
+    gap: 2.25rem;
+    align-items: center;
+  }
+  .hero-main h1 {
+    color: #fff;
+    margin-top: 0.6rem;
+    max-width: 15ch;
+    font-size: var(--step-5);
+  }
+  .hero-lead {
+    margin-top: 1.1rem;
+    max-width: 52ch;
+    color: var(--ink-on-navy-soft);
+  }
+  .hero-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    margin-top: 1.6rem;
+  }
+  .hero-points {
+    list-style: none;
+    padding: 0;
+    margin: 1.6rem 0 0;
+    display: grid;
+    gap: 0.55rem;
+  }
+  .hero-points li {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-weight: 600;
+    color: #eaf0fa;
+  }
+  .hero-points :global(svg) {
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .hero-card {
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: var(--radius-xl);
+    padding: 1.5rem;
+    backdrop-filter: blur(4px);
+  }
+  .seal {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding-bottom: 1.1rem;
+    margin-bottom: 1.1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--accent);
+  }
+  .seal span {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.95rem;
+    color: #fff;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .seal strong {
+    font-size: 0.72rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .hero-facts {
+    display: grid;
+    gap: 0.9rem;
+    margin: 0 0 1.2rem;
+  }
+  .hero-facts dt {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-on-navy-soft);
+  }
+  .hero-facts dt :global(svg) {
+    color: var(--accent);
+  }
+  .hero-facts dd {
+    margin: 0.2rem 0 0;
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .hero-langs {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .hero-langs li {
+    padding: 0.25rem 0.6rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-pill);
+  }
+  .hero-price {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--ink-on-navy-soft);
+  }
+
+  .trust-section {
+    background: var(--bg);
+    margin-top: -1px;
+  }
+
+  /* SERVICES */
+  .services-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  /* WHY US */
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .why-card {
+    padding: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+  }
+  .why-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    background: var(--navy-050);
+    color: var(--navy-700);
+    margin-bottom: 0.9rem;
+  }
+  .why-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.4rem;
+  }
+  .why-card p {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+
+  /* STEPS */
+  .steps-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    counter-reset: step;
+  }
+  .step-card {
+    position: relative;
+    padding: 1.6rem 1.5rem 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+  }
+  .step-n {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.2rem;
+    margin-bottom: 0.9rem;
+  }
+  .step-card h3 {
+    font-size: 1.12rem;
+    margin-bottom: 0.4rem;
+  }
+  .step-card p {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+
+  /* VISIT */
+  .visit-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    align-items: stretch;
+  }
+  .visit-info {
+    padding: 1.6rem;
+    display: flex;
+    flex-direction: column;
+  }
+  .visit-name {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+  }
+  .visit-address {
+    font-style: normal;
+    display: grid;
+    gap: 0.7rem;
+    margin-bottom: 1.25rem;
+  }
+  .visit-line {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    color: var(--ink-soft);
+    text-decoration: none;
+    line-height: 1.4;
+  }
+  .visit-line :global(svg) {
+    color: var(--accent-700);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  a.visit-line:hover {
+    color: var(--navy-800);
+  }
+  .visit-cta {
+    margin-top: auto;
+  }
+  .visit-serves {
+    margin-top: 1rem;
+    font-size: 0.88rem;
+  }
+
+  /* Responsive */
+  @media (min-width: 620px) {
+    .services-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .why-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .steps-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media (min-width: 940px) {
+    .hero-grid {
+      grid-template-columns: 1.35fr 1fr;
+    }
+    .services-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .why-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .visit-grid {
+      grid-template-columns: 1.3fr 1fr;
+    }
+  }
+</style>

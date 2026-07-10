@@ -1,0 +1,126 @@
+---
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+
+// TODO(client): populate `reviews` with REAL, verifiable testimonials only.
+// Never fabricate reviews, authors, or star ratings (Google policy + trust).
+// Until real reviews exist, an honest "collecting reviews" state is shown and
+// NO aggregateRating is added to schema.
+interface Review {
+  author: string;
+  text: string;
+  stars?: number;
+  source?: string;
+}
+interface Props {
+  reviews?: Review[];
+}
+const { reviews = [] } = Astro.props;
+const gbp = site.socials.googleBusiness;
+---
+<section class="section reviews on-tint">
+  <div class="container">
+    <div class="section-head center">
+      <p class="eyebrow">What students say</p>
+      <h2>Reviews from our students</h2>
+    </div>
+
+    {
+      reviews.length > 0 ? (
+        <ul class="review-grid">
+          {reviews.map((r) => (
+            <li class="review-card">
+              {r.stars && (
+                <div class="review-stars" aria-label={`${r.stars} out of 5 stars`}>
+                  {Array.from({ length: r.stars }).map(() => (
+                    <Icon name="star" size={17} />
+                  ))}
+                </div>
+              )}
+              <p class="review-text">“{r.text}”</p>
+              <p class="review-author">
+                {r.author}
+                {r.source && <span class="review-source"> · {r.source}</span>}
+              </p>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div class="review-empty card">
+          <Icon name="star" size={30} />
+          <p>
+            We’re collecting reviews from our students. If you’ve trained with Unique
+            Driving School, your feedback helps other new drivers in the neighborhood
+            find us.
+          </p>
+          {gbp ? (
+            <a class="btn btn--outline" href={gbp} target="_blank" rel="noopener">
+              Leave a Google review
+            </a>
+          ) : (
+            <p class="muted">Google review link coming soon.</p>
+          )}
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .review-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+  }
+  .review-card {
+    padding: 1.4rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+  .review-stars {
+    color: var(--accent);
+    display: flex;
+    gap: 2px;
+    margin-bottom: 0.6rem;
+  }
+  .review-text {
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+  .review-author {
+    margin-top: 0.85rem;
+    font-weight: 750;
+    color: var(--ink);
+  }
+  .review-source {
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+  .review-empty {
+    max-width: 620px;
+    margin-inline: auto;
+    text-align: center;
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+  .review-empty :global(svg) {
+    color: var(--accent);
+  }
+  .review-empty p {
+    color: var(--ink-soft);
+    max-width: 46ch;
+  }
+  @media (min-width: 760px) {
+    .review-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,317 @@
+---
+import {
+  site,
+  telHref,
+  emailHref,
+  directionsHref,
+  fullAddress,
+} from '../data/site';
+import Icon from './Icon.astro';
+
+const year = new Date().getFullYear();
+
+// Social row — only truthy profiles render (the site is the canonical "one link" hub).
+const socialDefs = [
+  { key: 'googleBusiness', icon: 'pin', label: 'Google Business Profile' },
+  { key: 'facebook', icon: 'globe', label: 'Facebook' },
+  { key: 'instagram', icon: 'spark', label: 'Instagram' },
+  { key: 'youtube', icon: 'route', label: 'YouTube' },
+  { key: 'whatsapp', icon: 'whatsapp', label: 'WhatsApp' },
+] as const;
+const socials = socialDefs
+  .map((s) => ({ ...s, href: site.socials[s.key as keyof typeof site.socials] }))
+  .filter((s) => Boolean(s.href));
+
+const serviceLinks = site.services.map((s) => ({
+  href: `/${s.slug}`,
+  label: s.label,
+}));
+---
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <div class="brand-row">
+        <span class="brand-badge" aria-hidden="true"><Icon name="wheel" size={22} /></span>
+        <span class="brand-name">Unique Driving School</span>
+      </div>
+      <p class="footer-blurb">
+        Patient, NYS-certified driving instruction for Woodside, Jackson Heights &
+        Elmhurst — taught in your language. Get your permit, pass your road test,
+        and drive with confidence.
+      </p>
+      <p class="license-badge">
+        <Icon name="certificate" size={18} />
+        {site.license.label} #{site.license.number}
+      </p>
+      {
+        socials.length > 0 && (
+          <ul class="social-row" aria-label="Find us online">
+            {socials.map((s) => (
+              <li>
+                <a
+                  href={s.href}
+                  class="social-btn"
+                  aria-label={s.label}
+                  rel="noopener"
+                  target="_blank"
+                >
+                  <Icon name={s.icon} size={20} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+
+    <nav class="footer-col" aria-label="Services">
+      <h2 class="footer-h">Courses & Lessons</h2>
+      <ul>
+        {serviceLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        <li><a href="/driving-lessons#packages">Lesson Packages (5 / 10 / 15)</a></li>
+      </ul>
+    </nav>
+
+    <nav class="footer-col" aria-label="Company">
+      <h2 class="footer-h">School</h2>
+      <ul>
+        <li><a href="/about">About & Instructor</a></li>
+        <li><a href="/reviews">Reviews</a></li>
+        <li><a href="/contact">Contact & Directions</a></li>
+        <li><a href={directionsHref} rel="noopener" target="_blank">Get Directions</a></li>
+      </ul>
+    </nav>
+
+    <div class="footer-col footer-contact">
+      <h2 class="footer-h">Visit or Call</h2>
+      <address>
+        <a class="contact-line" href={directionsHref} rel="noopener" target="_blank">
+          <Icon name="pin" size={18} />
+          <span>{fullAddress}</span>
+        </a>
+        <a class="contact-line" href={telHref}>
+          <Icon name="phone" size={18} />
+          <span>{site.phone.display}</span>
+        </a>
+        <a class="contact-line" href={emailHref}>
+          <Icon name="mail" size={18} />
+          <span>{site.email}</span>
+        </a>
+        <span class="contact-line">
+          <Icon name="clock" size={18} />
+          <span>{site.hours.display}</span>
+        </span>
+      </address>
+    </div>
+  </div>
+
+  <div class="container lang-strip">
+    <Icon name="language" size={18} />
+    <span class="lang-label">Instruction available in:</span>
+    <span class="lang-list">
+      {site.languages.map((l) => <span class="lang-pill">{l.name}</span>)}
+    </span>
+  </div>
+
+  <div class="footer-bottom">
+    <p class="container footer-disclaimer">
+      Course requirements are set by the New York State DMV and subject to change.
+      See <a href="https://dmv.ny.gov" rel="noopener" target="_blank">dmv.ny.gov</a> for the latest.
+    </p>
+    <div class="container footer-bottom-inner">
+      <p>© {year} {site.name}. All rights reserved.</p>
+      <p class="footer-nap-note">
+        NYS-licensed driving school · {fullAddress} · {site.phone.display}
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--navy-950);
+    color: var(--ink-on-navy-soft);
+    margin-top: var(--space-2xl);
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+    padding-block: var(--space-2xl) var(--space-xl);
+  }
+  .footer-brand {
+    max-width: 38ch;
+  }
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .brand-badge {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: linear-gradient(150deg, var(--navy-700), var(--navy-900));
+    color: var(--accent);
+  }
+  .brand-name {
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+  .footer-blurb {
+    margin-top: 0.85rem;
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+  .license-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: var(--radius-pill);
+    background: rgba(245, 165, 36, 0.12);
+    border: 1px solid rgba(245, 165, 36, 0.35);
+    color: var(--accent);
+    font-weight: 750;
+    font-size: 0.85rem;
+  }
+  .social-row {
+    display: flex;
+    gap: 0.6rem;
+    list-style: none;
+    padding: 0;
+    margin-top: 1.25rem;
+  }
+  .social-btn {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--ink-on-navy);
+  }
+  .social-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+  }
+
+  .footer-h {
+    font-size: 0.8rem;
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--ink-on-navy);
+    margin-bottom: 0.9rem;
+  }
+  .footer-col ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .footer-col a {
+    color: var(--ink-on-navy-soft);
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+  .footer-col a:hover {
+    color: #fff;
+    text-decoration: underline;
+  }
+
+  .footer-contact address {
+    font-style: normal;
+    display: grid;
+    gap: 0.7rem;
+  }
+  .contact-line {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    color: var(--ink-on-navy-soft);
+    text-decoration: none;
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+  .contact-line :global(svg) {
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  a.contact-line:hover {
+    color: #fff;
+  }
+
+  .lang-strip {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+    padding-block: var(--space-lg);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--ink-on-navy-soft);
+    font-size: 0.9rem;
+  }
+  .lang-strip :global(svg) {
+    color: var(--accent);
+  }
+  .lang-label {
+    font-weight: 700;
+    color: var(--ink-on-navy);
+  }
+  .lang-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .lang-pill {
+    padding: 0.2rem 0.65rem;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.07);
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    background: #060f22;
+  }
+  .footer-bottom-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.4rem;
+    padding-block: var(--space-md);
+    font-size: 0.82rem;
+    color: var(--ink-on-navy-soft);
+  }
+  .footer-nap-note {
+    opacity: 0.8;
+  }
+  .footer-disclaimer {
+    padding-block: var(--space-md);
+    margin-inline: auto;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: var(--ink-on-navy-soft);
+    opacity: 0.75;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .footer-disclaimer a {
+    color: var(--accent);
+  }
+
+  @media (min-width: 720px) {
+    .footer-grid {
+      grid-template-columns: 1.6fr 1fr 1fr 1.3fr;
+      gap: var(--space-2xl);
+    }
+  }
+</style>

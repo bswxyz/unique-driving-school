@@ -1,0 +1,119 @@
+---
+import Icon from './Icon.astro';
+import type { ServiceEntry } from '../data/site';
+
+interface Props {
+  service: ServiceEntry;
+  features?: string[];
+  tag?: string;
+  featured?: boolean;
+}
+const { service, features = [], tag, featured = false } = Astro.props;
+---
+<article class:list={['service-card', { featured }]}>
+  {tag && <span class="sc-tag">{tag}</span>}
+  <span class="sc-icon"><Icon name={service.icon} size={26} /></span>
+  <h3 class="sc-title">{service.title}</h3>
+  <p class="sc-summary">{service.summary}</p>
+  {
+    features.length > 0 && (
+      <ul class="sc-features">
+        {features.map((f) => (
+          <li>
+            <Icon name="check" size={16} />
+            <span>{f}</span>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  <a class="sc-link" href={`/${service.slug}`}>
+    Learn more<span class="visually-hidden"> about {service.title}</span>
+    <Icon name="arrow" size={18} />
+  </a>
+</article>
+
+<style>
+  .service-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .service-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+  }
+  .service-card.featured {
+    border-top: 3px solid var(--accent);
+  }
+  .sc-tag {
+    align-self: flex-start;
+    margin-bottom: 0.85rem;
+    padding: 0.28rem 0.7rem;
+    font-size: 0.7rem;
+    font-weight: 750;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+    background: var(--accent-050);
+    border-radius: var(--radius-pill);
+  }
+  .sc-icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: var(--navy-900);
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .sc-title {
+    font-size: 1.18rem;
+    margin-bottom: 0.4rem;
+  }
+  .sc-summary {
+    color: var(--ink-soft);
+    font-size: 0.96rem;
+    margin-bottom: 1rem;
+  }
+  .sc-features {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.25rem;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .sc-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+  .sc-features :global(svg) {
+    color: var(--green);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .sc-link {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 750;
+    color: var(--navy-700);
+    text-decoration: none;
+  }
+  .sc-link:hover {
+    gap: 0.6rem;
+    color: var(--navy-900);
+  }
+</style>

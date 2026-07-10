@@ -1,0 +1,246 @@
+---
+import { site, telHref } from '../data/site';
+import Icon from './Icon.astro';
+
+const nav = [
+  { href: '/five-hour-class', label: '5-Hour Class' },
+  { href: '/defensive-driving', label: 'Defensive Driving' },
+  { href: '/driving-lessons', label: 'Driving Lessons' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
+];
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) =>
+  path === href || (href !== '/' && path.startsWith(href));
+---
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">
+      <span class="brand-badge" aria-hidden="true">
+        <Icon name="wheel" size={24} />
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">Unique Driving School</span>
+        <span class="brand-sub">NYS Licensed · Lic&nbsp;#{site.license.number}</span>
+      </span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Primary">
+      {
+        nav.map((i) => (
+          <a
+            href={i.href}
+            class:list={['nav-link', { active: isActive(i.href) }]}
+            aria-current={isActive(i.href) ? 'page' : undefined}
+          >
+            {i.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn--accent header-call" href={telHref} data-analytics="call-header">
+        <Icon name="phone" size={19} />
+        <span class="call-full">Call {site.phone.display}</span>
+        <span class="call-short">Call now</span>
+      </a>
+
+      <details class="nav-mobile">
+        <summary class="nav-toggle" aria-label="Open menu">
+          <Icon name="menu" size={24} />
+        </summary>
+        <div class="nav-mobile-panel">
+          <nav aria-label="Mobile primary">
+            {
+              nav.map((i) => (
+                <a
+                  href={i.href}
+                  class:list={['nav-m-link', { active: isActive(i.href) }]}
+                  aria-current={isActive(i.href) ? 'page' : undefined}
+                >
+                  {i.label}
+                  <Icon name="chevron" size={18} />
+                </a>
+              ))
+            }
+          </nav>
+          <a class="btn btn--accent btn--block" href={telHref}>
+            <Icon name="phone" size={19} /> Call {site.phone.display}
+          </a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: saturate(1.4) blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    min-height: var(--header-h);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+    color: var(--ink);
+    flex-shrink: 0;
+  }
+  .brand-badge {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(150deg, var(--navy-700), var(--navy-900));
+    color: var(--accent);
+    box-shadow: var(--shadow-sm);
+  }
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
+  }
+  .brand-name {
+    font-weight: 800;
+    font-size: 1.02rem;
+    letter-spacing: -0.02em;
+    color: var(--navy-900);
+    white-space: nowrap;
+  }
+  .brand-sub {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+  }
+
+  .nav-desktop {
+    display: none;
+    align-items: center;
+    gap: 0.35rem;
+    margin-inline: auto;
+  }
+  .nav-link {
+    padding: 0.5rem 0.7rem;
+    border-radius: var(--radius-sm);
+    font-weight: 650;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .nav-link:hover {
+    color: var(--navy-800);
+    background: var(--bg-tint);
+  }
+  .nav-link.active {
+    color: var(--navy-900);
+    background: var(--navy-050);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+  /* On mobile the persistent bottom call bar handles tap-to-call, so the header
+     stays clean: just logo + menu. The header call button returns on desktop. */
+  .header-call {
+    display: none;
+  }
+  .call-full,
+  .call-short {
+    display: none;
+  }
+
+  /* Mobile disclosure menu (zero-JS via <details>) */
+  .nav-mobile {
+    position: relative;
+  }
+  .nav-toggle {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--navy-800);
+    cursor: pointer;
+    list-style: none;
+  }
+  .nav-toggle::-webkit-details-marker {
+    display: none;
+  }
+  .nav-mobile[open] .nav-toggle {
+    background: var(--navy-050);
+  }
+  .nav-mobile-panel {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 10px);
+    width: min(78vw, 300px);
+    padding: 0.6rem;
+    display: grid;
+    gap: 0.3rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+  }
+  .nav-m-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.85rem 0.9rem;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-m-link:hover,
+  .nav-m-link.active {
+    background: var(--navy-050);
+    color: var(--navy-900);
+  }
+  .nav-m-link :global(svg) {
+    color: var(--ink-muted);
+  }
+  .nav-mobile-panel .btn {
+    margin-top: 0.35rem;
+  }
+
+  @media (min-width: 880px) {
+    .nav-desktop {
+      display: flex;
+    }
+    .nav-mobile {
+      display: none;
+    }
+    .header-call {
+      display: inline-flex;
+      min-height: 46px;
+      padding-inline: 1rem;
+    }
+    .call-full {
+      display: inline;
+    }
+  }
+</style>

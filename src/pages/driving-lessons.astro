@@ -1,0 +1,223 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CheckList from '../components/CheckList.astro';
+import LanguageBand from '../components/LanguageBand.astro';
+import FAQ from '../components/FAQ.astro';
+import CTASection from '../components/CTASection.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+import { localBusiness, person, course, faqPage, breadcrumbList } from '../lib/schema';
+
+const path = '/driving-lessons';
+const title = 'Driving Lessons in Woodside, Queens | Unique Driving School';
+const description =
+  'Beginner to advanced driving lessons in Woodside & Jackson Heights, Queens. Learner permit help, road-test prep & 5/10/15-lesson packages. Multilingual.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Driving Lessons', href: path },
+];
+
+const packages = [
+  {
+    name: '5-Lesson Package',
+    lessons: '5 lessons',
+    who: 'Great for brushing up before your road test.',
+    features: ['Focus on your weak spots', 'Practice the road-test routine', 'Flexible times, 7 days a week'],
+  },
+  {
+    name: '10-Lesson Package',
+    lessons: '10 lessons',
+    who: 'A solid start for newer drivers.',
+    features: ['Build real road confidence', 'Highway, parking &amp; city driving', 'Steady progress at your pace'],
+    featured: true,
+  },
+  {
+    name: '15-Lesson Package',
+    lessons: '15 lessons',
+    who: 'Best for first-time drivers starting from zero.',
+    features: ['Start from your very first time behind the wheel', 'Complete beginner-to-road-test path', 'Maximum practice and support'],
+  },
+];
+
+const faqs = [
+  {
+    q: 'Do you help with the learner permit test?',
+    a: 'Yes. We help you study the New York State Driver’s Manual and prepare for the written knowledge test — in your language — so you can get your learner permit and start driving lessons.',
+  },
+  {
+    q: 'Do you offer driving lessons in Tibetan or Nepali?',
+    a: 'Yes. We teach in English, Hindi, Urdu, Nepali, Bengali, Bhutanese (Dzongkha) and Tibetan, including a New York State–certified Tibetan instructor.',
+  },
+  {
+    q: 'Which lesson package is right for me?',
+    a: 'It depends on your experience. First-time drivers usually choose more lessons, while drivers who just need road-test practice choose fewer. Call us and we’ll honestly recommend what fits you — and give you current pricing.',
+  },
+  {
+    q: 'What do I need to bring on road-test day?',
+    a: 'For a New York road test you’ll need your original, unexpired photo learner permit, your MV-278 pre-licensing certificate, and a registered, inspected and insured vehicle in safe condition. Call us about road-test day and we’ll walk you through exactly what you need.',
+  },
+];
+
+const jsonLd = [
+  localBusiness(),
+  person(),
+  course({
+    name: 'Behind-the-Wheel Driving Lessons',
+    description:
+      'One-on-one behind-the-wheel driving lessons for beginner to advanced drivers in Woodside and Jackson Heights, Queens. Typically 45–60 minute lessons; 5, 10 and 15-lesson packages available. Learner-permit test help and road-test preparation, offered in multiple languages.',
+    path,
+    workload: 'PT1H',
+  }),
+  faqPage(faqs),
+  breadcrumbList(crumbs),
+];
+---
+<BaseLayout title={title} description={description} path={path} jsonLd={jsonLd}>
+  <PageHero
+    eyebrow="Beginner to road-test ready"
+    title="Driving Lessons in Woodside & Jackson Heights, Queens"
+    lead="From your first time behind the wheel to passing your road test — patient, one-on-one lessons in the language you speak. Learner permit help, beginner lessons, and road-test prep."
+    crumbs={crumbs}
+    chips={['Beginners welcome', 'Road-test prep', '5 / 10 / 15 packages', '7 languages']}
+    message="Hi Unique Driving School, I'd like to book driving lessons."
+  />
+
+  <section class="section">
+    <div class="container split">
+      <div class="prose">
+        <h2>Lessons for every level</h2>
+        <h3>First-time &amp; beginner drivers</h3>
+        <p>
+          Never driven before? That’s exactly who we help most. We start slow and calm,
+          in an easy area, and build your confidence one step at a time — mirrors,
+          steering, turning, and reading the road — all explained in your language.
+        </p>
+        <h3>Advanced &amp; road-test preparation</h3>
+        <p>
+          Already driving? We sharpen the skills the examiner is watching for: parallel
+          parking, three-point turns, lane changes, and staying calm under pressure, so
+          you walk into your road test ready.
+        </p>
+        <h3 id="permit">Learner permit test help</h3>
+        <p>
+          Before you drive, you need your learner permit. You must be 16 or older and
+          pass a written knowledge test based on the New York State Driver’s Manual. We
+          help you study and practice — in your language — so you pass with confidence.
+        </p>
+      </div>
+
+      <aside class="callout">
+        <h3>Learn in your language</h3>
+        <CheckList
+          items={site.languages.map((l) => l.name)}
+        />
+        <p style="margin-top:1rem" class="muted">
+          Including a New York State–certified Tibetan instructor.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section on-tint" id="packages">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow">Lesson packages</p>
+        <h2>Choose a package that fits you</h2>
+        <p class="lead">Pick the number of lessons that matches your experience. Call us for current pricing — we’ll recommend what’s right for you, honestly.</p>
+      </div>
+      <div class="card-list cols-3">
+        {
+          packages.map((p) => (
+            <article class:list={['pkg-card', { featured: p.featured }]}>
+              {p.featured && <span class="pkg-flag">For newer drivers</span>}
+              <h3 class="pkg-name">{p.name}</h3>
+              <p class="pkg-lessons tnums">{p.lessons}</p>
+              <p class="pkg-who">{p.who}</p>
+              <CheckList items={p.features} />
+              <p class="pkg-price">Call for current pricing</p>
+              <a class="btn btn--accent btn--block" href={`tel:${site.phone.tel}`}>
+                <Icon name="phone" size={18} /> Call {site.phone.display}
+              </a>
+            </article>
+          ))
+        }
+      </div>
+      <p class="pkg-note muted">
+        Prices are set by the school — call for the latest. Lessons are typically 45–60
+        minutes each.
+      </p>
+    </div>
+  </section>
+
+  <LanguageBand />
+
+  <FAQ items={faqs} title="Driving lessons — questions & answers" />
+
+  <CTASection
+    eyebrow="Book your lessons"
+    title="Start driving with confidence"
+    text="Call or message us to book your lessons or ask about packages. We’ll answer in your language and help you get started."
+    message="Hi Unique Driving School, I'd like to book driving lessons. Can you tell me about packages and pricing?"
+  />
+</BaseLayout>
+
+<style>
+  .pkg-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 1.6rem 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+  .pkg-card.featured {
+    border-color: var(--accent);
+    box-shadow: var(--shadow);
+  }
+  .pkg-flag {
+    position: absolute;
+    top: -0.7rem;
+    left: 1.5rem;
+    padding: 0.25rem 0.7rem;
+    font-size: 0.72rem;
+    font-weight: 750;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+    background: var(--accent);
+    border-radius: var(--radius-pill);
+  }
+  .pkg-name {
+    font-size: 1.2rem;
+  }
+  .pkg-lessons {
+    font-weight: 700;
+    color: var(--navy-600);
+    margin-top: 0.1rem;
+  }
+  .pkg-who {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    margin: 0.5rem 0 1.1rem;
+  }
+  .pkg-card :global(.check-list) {
+    margin-bottom: 1.25rem;
+  }
+  .pkg-price {
+    font-weight: 750;
+    color: var(--ink);
+    margin-bottom: 0.85rem;
+  }
+  .pkg-card .btn {
+    margin-top: auto;
+  }
+  .pkg-note {
+    margin-top: 1.25rem;
+    text-align: center;
+    font-size: 0.85rem;
+  }
+</style>

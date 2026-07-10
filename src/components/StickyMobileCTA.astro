@@ -1,0 +1,79 @@
+---
+import { site, telHref, whatsappHref } from '../data/site';
+import Icon from './Icon.astro';
+
+const wa = whatsappHref(
+  `Hi Unique Driving School, I'd like to ask about driving lessons and courses.`,
+);
+---
+<div class="mobile-cta" role="region" aria-label="Contact Unique Driving School">
+  <a class="mcta-btn mcta-call" href={telHref} data-analytics="call-sticky">
+    <Icon name="phone" size={20} />
+    <span>Call Now</span>
+  </a>
+  {
+    wa && (
+      <a class="mcta-btn mcta-wa" href={wa} rel="noopener" target="_blank" data-analytics="whatsapp-sticky">
+        <Icon name="whatsapp" size={20} />
+        <span>WhatsApp</span>
+      </a>
+    )
+  }
+</div>
+
+<style>
+  .mobile-cta {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 120;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.55rem;
+    padding: 0.55rem 0.75rem calc(0.55rem + env(safe-area-inset-bottom));
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px) saturate(1.4);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -6px 20px -10px rgba(13, 30, 63, 0.25);
+  }
+  .mcta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-width: 0;
+    overflow: hidden;
+    min-height: 52px;
+    border-radius: var(--radius-pill);
+    font-weight: 800;
+    font-size: 1.02rem;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mcta-call {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .mcta-wa {
+    background: #107a40;
+    color: #fff;
+  }
+  .mcta-btn:active {
+    transform: translateY(1px);
+  }
+
+  /* Single full-width call button when WhatsApp isn't configured */
+  .mobile-cta:has(.mcta-wa) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .mobile-cta:not(:has(.mcta-wa)) {
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 800px) {
+    .mobile-cta {
+      display: none;
+    }
+  }
+</style>

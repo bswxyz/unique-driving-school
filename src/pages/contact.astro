@@ -1,0 +1,328 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import MapBlock from '../components/MapBlock.astro';
+import Icon from '../components/Icon.astro';
+import {
+  site,
+  telHref,
+  emailHref,
+  whatsappHref,
+  directionsHref,
+  fullAddress,
+} from '../data/site';
+import { localBusiness, organization, person, breadcrumbList } from '../lib/schema';
+
+const path = '/contact';
+const title = 'Contact Unique Driving School — Woodside, Queens NY';
+const description =
+  'Contact Unique Driving School in Woodside, Queens. Call (347) 882-9062 or email us. Open 9 AM–9 PM, 7 days a week. 4006 68th Street, Unit #1B, Woodside, NY 11377.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Contact', href: path },
+];
+
+const wa = whatsappHref('Hi Unique Driving School, I have a question about lessons.');
+
+const methods = [
+  { icon: 'phone', label: 'Call us', value: site.phone.display, href: telHref, note: 'Fastest way to reach us' },
+  ...(wa ? [{ icon: 'whatsapp', label: 'WhatsApp', value: 'Message us', href: wa, note: 'Tap to chat' }] : []),
+  { icon: 'mail', label: 'Email', value: site.email, href: emailHref, note: 'We’ll reply as soon as we can' },
+];
+
+const jsonLd = [localBusiness(), organization(), person(), breadcrumbList(crumbs)];
+---
+<BaseLayout title={title} description={description} path={path} jsonLd={jsonLd}>
+  <PageHero
+    eyebrow="Get in touch"
+    title="Contact Unique Driving School — Woodside, Queens"
+    lead="Call us — we’re open every day, 9 AM to 9 PM. We’ll answer your questions in your language and help you book a class or lesson."
+    crumbs={crumbs}
+    chips={['Open 7 days', '9 AM – 9 PM', 'We speak your language']}
+  />
+
+  <section class="section">
+    <div class="container">
+      <ul class="contact-methods">
+        {
+          methods.map((m) => (
+            <li>
+              <a
+                class="method-card"
+                href={m.href}
+                target={m.href.startsWith('http') ? '_blank' : undefined}
+                rel={m.href.startsWith('http') ? 'noopener' : undefined}
+              >
+                <span class="method-icon"><Icon name={m.icon} size={24} /></span>
+                <span class="method-label">{m.label}</span>
+                <span class="method-value tnums">{m.value}</span>
+                <span class="method-note">{m.note}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section on-tint">
+    <div class="container contact-grid">
+      <div class="contact-form-wrap card">
+        <h2>Send us a message</h2>
+        <p class="muted form-intro">
+          Prefer to type? Fill this out and we’ll get back to you. For the fastest
+          answer, just call or WhatsApp us.
+        </p>
+
+        <!-- TODO(client): create a free Web3Forms access key at web3forms.com and paste
+             it below. Until then the form will not deliver. Tap-to-call, WhatsApp and
+             email above always work. -->
+        <form action="https://api.web3forms.com/submit" method="POST" class="contact-form">
+          <input type="hidden" name="access_key" value="TODO_WEB3FORMS_ACCESS_KEY" />
+          <input type="hidden" name="subject" value="New inquiry from Unique Driving School website" />
+          <input type="hidden" name="from_name" value="Unique Driving School Website" />
+          <!-- Honeypot -->
+          <input
+            type="checkbox"
+            name="botcheck"
+            class="visually-hidden"
+            tabindex="-1"
+            autocomplete="off"
+            aria-hidden="true"
+          />
+
+          <div class="field">
+            <label for="name">Your name <span aria-hidden="true">*</span></label>
+            <input id="name" name="name" type="text" autocomplete="name" required />
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="phone">Phone <span aria-hidden="true">*</span></label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" required />
+            </div>
+            <div class="field">
+              <label for="email">Email <span class="muted">(optional)</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="language">Preferred language</label>
+            <select id="language" name="preferred_language">
+              {site.languages.map((l) => <option value={l.name}>{l.name}</option>)}
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="message">How can we help?</label>
+            <textarea id="message" name="message" rows="4" placeholder="Which course or lessons are you interested in?"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn--accent btn--lg btn--block">
+            <Icon name="mail" size={19} /> Send message
+          </button>
+          <p class="form-fallback muted">
+            Or call <a href={telHref}>{site.phone.display}</a> — open 7 days, 9 AM–9 PM.
+          </p>
+        </form>
+      </div>
+
+      <div class="contact-aside">
+        <div class="card contact-details">
+          <h2 class="visually-hidden">Address and hours</h2>
+          <address>
+            <a class="detail-line" href={directionsHref} target="_blank" rel="noopener">
+              <Icon name="pin" size={20} />
+              <span><strong>{site.name}</strong><br />{fullAddress}</span>
+            </a>
+            <a class="detail-line" href={telHref}>
+              <Icon name="phone" size={20} /><span class="tnums">{site.phone.display}</span>
+            </a>
+            <a class="detail-line" href={emailHref}>
+              <Icon name="mail" size={20} /><span>{site.email}</span>
+            </a>
+            <span class="detail-line">
+              <Icon name="clock" size={20} />
+              <span class="tnums">Open 7 days a week<br />9:00 AM – 9:00 PM</span>
+            </span>
+          </address>
+          <p class="areas muted">
+            <Icon name="globe" size={16} /> Serving Woodside, Jackson Heights, Elmhurst &amp; Queens.
+          </p>
+        </div>
+        <MapBlock />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-methods {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+  }
+  .method-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+    height: 100%;
+    padding: 1.4rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    text-decoration: none;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+  .method-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+  .method-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    background: var(--navy-900);
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  .method-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+  .method-value {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: var(--ink);
+  }
+  .method-note {
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+  }
+
+  .contact-grid {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .contact-form-wrap {
+    padding: 1.75rem;
+  }
+  .form-intro {
+    margin: 0.5rem 0 1.5rem;
+    font-size: 0.95rem;
+  }
+  .field {
+    display: grid;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+  }
+  .field-row {
+    display: grid;
+    gap: 1rem;
+  }
+  .field label {
+    font-weight: 650;
+    font-size: 0.9rem;
+    color: var(--ink);
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    padding: 0.75rem 0.85rem;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    min-height: 48px;
+  }
+  .field textarea {
+    resize: vertical;
+    min-height: 110px;
+  }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--navy-500);
+    box-shadow: var(--focus-ring);
+  }
+  .contact-form .btn {
+    margin-top: 0.5rem;
+  }
+  .form-fallback {
+    margin-top: 0.9rem;
+    text-align: center;
+    font-size: 0.9rem;
+  }
+
+  .contact-aside {
+    display: grid;
+    gap: 1.5rem;
+    align-content: start;
+  }
+  .contact-details {
+    padding: 1.6rem;
+  }
+  .contact-details address {
+    font-style: normal;
+    display: grid;
+    gap: 0.85rem;
+  }
+  .detail-line {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    color: var(--ink-soft);
+    text-decoration: none;
+    line-height: 1.45;
+  }
+  .detail-line :global(svg) {
+    color: var(--accent-700);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  a.detail-line:hover {
+    color: var(--navy-800);
+  }
+  .areas {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 1.1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.9rem;
+  }
+
+  @media (min-width: 640px) {
+    .contact-methods {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .field-row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (min-width: 940px) {
+    .contact-grid {
+      grid-template-columns: 1.2fr 1fr;
+      align-items: start;
+    }
+  }
+</style>

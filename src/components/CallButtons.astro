@@ -1,0 +1,44 @@
+---
+import { site, telHref, whatsappHref } from '../data/site';
+import Icon from './Icon.astro';
+
+interface Props {
+  message?: string;
+  showNumber?: boolean;
+  align?: 'start' | 'center';
+  class?: string;
+}
+const { message, showNumber = true, align = 'start', class: cls } = Astro.props;
+const wa = whatsappHref(
+  message ?? "Hi Unique Driving School, I'd like to ask about lessons and courses.",
+);
+---
+<div class:list={['call-buttons', `align-${align}`, cls]}>
+  <a class="btn btn--accent btn--lg" href={telHref} data-analytics="call">
+    <Icon name="phone" size={20} />
+    <span class="tnums">{showNumber ? `Call ${site.phone.display}` : 'Call Now'}</span>
+  </a>
+  {
+    wa && (
+      <a class="btn btn--whatsapp btn--lg" href={wa} rel="noopener" target="_blank" data-analytics="whatsapp">
+        <Icon name="whatsapp" size={20} /> WhatsApp
+      </a>
+    )
+  }
+</div>
+
+<style>
+  .call-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .align-center {
+    justify-content: center;
+  }
+  @media (max-width: 430px) {
+    .call-buttons .btn {
+      flex: 1 1 100%;
+    }
+  }
+</style>

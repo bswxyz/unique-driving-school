@@ -1,0 +1,105 @@
+---
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+
+interface Props {
+  onNavy?: boolean;
+  class?: string;
+}
+const { onNavy = false, class: cls } = Astro.props;
+
+const badges = [
+  { icon: 'certificate', title: 'NYS DMV Licensed', sub: `License #${site.license.number}` },
+  { icon: 'shield', title: 'NYS-Certified Instructor', sub: 'Patient with first-timers' },
+  { icon: 'clock', title: 'Open 7 Days', sub: '9 AM – 9 PM' },
+  { icon: 'language', title: '7 Languages', sub: 'Taught in your language' },
+];
+---
+<ul class:list={['trust-badges', { 'on-navy-badges': onNavy }, cls]}>
+  {
+    badges.map((b) => (
+      <li class="trust-badge">
+        <span class="tb-icon">
+          <Icon name={b.icon} size={22} />
+        </span>
+        <span class="tb-text">
+          <span class="tb-title">{b.title}</span>
+          <span class="tb-sub tnums">{b.sub}</span>
+        </span>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .trust-badges {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.7rem;
+  }
+  .trust-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.8rem 0.9rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+  }
+  .tb-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: var(--navy-050);
+    color: var(--navy-700);
+  }
+  .tb-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+    min-width: 0;
+  }
+  .tb-title {
+    font-weight: 750;
+    font-size: 0.92rem;
+    color: var(--ink);
+  }
+  .tb-sub {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+  }
+
+  .on-navy-badges .trust-badge {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: none;
+  }
+  .on-navy-badges .tb-icon {
+    background: rgba(245, 165, 36, 0.16);
+    color: var(--accent);
+  }
+  .on-navy-badges .tb-title {
+    color: #fff;
+  }
+  .on-navy-badges .tb-sub {
+    color: var(--ink-on-navy-soft);
+  }
+
+  @media (min-width: 480px) {
+    .trust-badges {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 760px) {
+    .trust-badges {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

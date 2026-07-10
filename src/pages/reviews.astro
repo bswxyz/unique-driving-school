@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ReviewStrip from '../components/ReviewStrip.astro';
+import CTASection from '../components/CTASection.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+import { localBusiness, person, breadcrumbList } from '../lib/schema';
+
+const path = '/reviews';
+const title = 'Reviews | Unique Driving School — Woodside, Queens';
+const description =
+  'Reviews and student feedback for Unique Driving School in Woodside, Queens. See what learners say and share your own experience.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Reviews', href: path },
+];
+
+const gbp = site.socials.googleBusiness;
+
+// NOTE: No aggregateRating in schema until real, verifiable reviews exist.
+const jsonLd = [localBusiness(), person(), breadcrumbList(crumbs)];
+---
+<BaseLayout title={title} description={description} path={path} jsonLd={jsonLd}>
+  <PageHero
+    eyebrow="Student feedback"
+    title="Reviews from our students"
+    lead="We’re proud of the drivers we’ve helped get licensed. If you’ve trained with us, we’d be grateful if you shared your experience to help other new drivers."
+    crumbs={crumbs}
+  />
+
+  <!-- TODO(client): once real reviews come in, pass them to <ReviewStrip reviews={[...]} />.
+       Never add fabricated reviews or star ratings. -->
+  <ReviewStrip />
+
+  <section class="section on-tint">
+    <div class="container container-narrow leave-review">
+      <span class="lr-icon"><Icon name="star" size={28} /></span>
+      <h2>Trained with us? Leave a review</h2>
+      <p class="lead">
+        Your honest feedback helps neighbors in Woodside, Jackson Heights and Elmhurst
+        find a driving school they can trust.
+      </p>
+      {
+        gbp ? (
+          <a class="btn btn--accent btn--lg" href={gbp} target="_blank" rel="noopener">
+            Leave a Google review
+          </a>
+        ) : (
+          <p class="muted">
+            Our Google review link is coming soon — for now, call us and let us know how
+            we did.
+          </p>
+        )
+      }
+    </div>
+  </section>
+
+  <CTASection
+    eyebrow="Join our students"
+    title="Ready to learn with a school students recommend?"
+    text="Call or message us to book your first class or lesson — in your language."
+  />
+</BaseLayout>
+
+<style>
+  .leave-review {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+  .lr-icon {
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--accent-050);
+    color: var(--accent);
+    border: 1px solid #f6d99b;
+  }
+</style>

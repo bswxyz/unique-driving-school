@@ -1,0 +1,101 @@
+---
+import type { FaqItem } from '../lib/schema';
+
+interface Props {
+  items: FaqItem[];
+  title?: string;
+  id?: string;
+}
+const { items, title = 'Frequently asked questions', id } = Astro.props;
+---
+<section class="section faq" id={id}>
+  <div class="container container-narrow">
+    <h2 class="faq-title">{title}</h2>
+    <div class="faq-list">
+      {
+        items.map((item, i) => (
+          <details class="faq-item" name="faq-accordion" open={i === 0}>
+            <summary>
+              <span>{item.q}</span>
+              <span class="faq-plus" aria-hidden="true" />
+            </summary>
+            <div class="faq-a">
+              <p>{item.a}</p>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-title {
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+  .faq-list {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .faq-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.1rem 1.2rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.02rem;
+    cursor: pointer;
+    list-style: none;
+    color: var(--ink);
+  }
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-plus {
+    position: relative;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+  .faq-plus::before,
+  .faq-plus::after {
+    content: '';
+    position: absolute;
+    background: var(--navy-600);
+    border-radius: 2px;
+  }
+  .faq-plus::before {
+    top: 8px;
+    left: 0;
+    width: 18px;
+    height: 2px;
+  }
+  .faq-plus::after {
+    top: 0;
+    left: 8px;
+    width: 2px;
+    height: 18px;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+  .faq-item[open] .faq-plus::after {
+    transform: rotate(90deg);
+    opacity: 0;
+  }
+  .faq-item[open] summary {
+    color: var(--navy-800);
+  }
+  .faq-a {
+    padding: 0 1.2rem 1.2rem;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+</style>

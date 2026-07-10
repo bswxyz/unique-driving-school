@@ -1,0 +1,93 @@
+---
+import { site, fullAddress, directionsHref } from '../data/site';
+import Icon from './Icon.astro';
+
+const query = encodeURIComponent(`${site.name}, ${fullAddress}`);
+// Keyless Google Maps embed. Loaded on click (facade) so it never costs the
+// initial page load. No-JS fallback: the facade is a real directions link.
+const embedSrc = `https://www.google.com/maps?q=${query}&output=embed`;
+---
+<div class="map-block">
+  <a
+    class="map-facade"
+    href={directionsHref}
+    target="_blank"
+    rel="noopener"
+    data-embed={embedSrc}
+    aria-label={`View map & get directions to ${site.name}`}
+  >
+    <span class="map-grid" aria-hidden="true"></span>
+    <span class="map-pin" aria-hidden="true"><Icon name="pin" size={34} /></span>
+    <span class="map-cta"><Icon name="pin" size={17} /> View map &amp; get directions</span>
+  </a>
+</div>
+
+<script is:inline>
+  document.querySelectorAll('.map-facade').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      var iframe = document.createElement('iframe');
+      iframe.src = el.getAttribute('data-embed');
+      iframe.title = 'Map to Unique Driving School';
+      iframe.loading = 'lazy';
+      iframe.referrerPolicy = 'no-referrer-when-downgrade';
+      iframe.style.width = '100%';
+      iframe.style.height = '100%';
+      iframe.style.border = '0';
+      el.replaceWith(iframe);
+    });
+  });
+</script>
+
+<style>
+  .map-block {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .map-facade,
+  .map-block :global(iframe) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    min-height: 260px;
+  }
+  .map-facade {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: var(--navy-800);
+    background:
+      radial-gradient(circle at 50% 42%, rgba(245, 165, 36, 0.12), transparent 60%),
+      linear-gradient(#eef2f8, #e3e9f2);
+  }
+  .map-grid {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(37, 64, 110, 0.09) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(37, 64, 110, 0.09) 1px, transparent 1px);
+    background-size: 34px 34px;
+  }
+  .map-pin {
+    position: relative;
+    color: var(--accent-700);
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.18));
+  }
+  .map-cta {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.6rem 1rem;
+    background: #fff;
+    border-radius: var(--radius-pill);
+    font-weight: 700;
+    font-size: 0.9rem;
+    box-shadow: var(--shadow-sm);
+  }
+</style>

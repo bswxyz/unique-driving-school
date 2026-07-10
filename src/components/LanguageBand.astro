@@ -1,0 +1,81 @@
+---
+import { site } from '../data/site';
+---
+<section class="section language-band">
+  <div class="container">
+    <div class="lb-head">
+      <p class="eyebrow eyebrow--light">Learn in your language</p>
+      <h2>Lessons in the language you think in</h2>
+      <p class="lead">
+        Our instructors teach in English, Hindi, Urdu, Nepali, Bengali, Bhutanese
+        (Dzongkha) and Tibetan — including a New York State–certified Tibetan
+        instructor. Clear explanations and no language barrier, from your very first
+        lesson to your road test.
+      </p>
+    </div>
+    <ul class="lang-grid">
+      {
+        site.languages.map((l) => (
+          <li class="lang-card">
+            <span class="native" lang={l.code} dir={l.code === 'ur' ? 'rtl' : undefined}>
+              {l.native}
+            </span>
+            <span class="en">{l.name}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .language-band {
+    background: linear-gradient(160deg, var(--navy-900), var(--navy-950));
+    color: var(--ink-on-navy-soft);
+  }
+  .language-band h2 {
+    color: #fff;
+  }
+  .lb-head {
+    max-width: 680px;
+    margin-bottom: 2rem;
+  }
+  .lang-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.7rem;
+  }
+  .lang-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius);
+  }
+  .native {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.25;
+  }
+  .en {
+    font-size: 0.82rem;
+    color: var(--ink-on-navy-soft);
+    font-weight: 600;
+  }
+  @media (min-width: 640px) {
+    .lang-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  @media (min-width: 980px) {
+    .lang-grid {
+      grid-template-columns: repeat(7, 1fr);
+    }
+  }
+</style>

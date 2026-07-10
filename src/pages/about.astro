@@ -1,0 +1,175 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CheckList from '../components/CheckList.astro';
+import FAQ from '../components/FAQ.astro';
+import CTASection from '../components/CTASection.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+import {
+  localBusiness,
+  organization,
+  person,
+  faqPage,
+  breadcrumbList,
+} from '../lib/schema';
+
+const path = '/about';
+const title = 'About Unique Driving School & Tenzin Woeser | Queens NY';
+const description =
+  'Meet Tenzin Woeser, NYS-certified driving instructor and owner of Unique Driving School (DMV #11949) in Woodside, Queens, serving our local community.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'About', href: path },
+];
+
+const initials = site.owner.name
+  .split(' ')
+  .map((n) => n[0])
+  .join('');
+
+const faqs = [
+  {
+    q: 'Is Unique Driving School licensed?',
+    a: `Yes. Unique Driving School is a New York State–licensed driving school, DMV License #${site.license.number}, based in Woodside, Queens.`,
+  },
+  {
+    q: 'Who is the instructor?',
+    a: 'Your lead instructor is Tenzin Woeser, a New York State–certified driving instructor and the owner of the school.',
+  },
+  {
+    q: 'What areas do you serve?',
+    a: 'We serve Woodside, Jackson Heights, Elmhurst and the wider Queens area, and we teach in seven languages.',
+  },
+];
+
+const jsonLd = [
+  localBusiness(),
+  organization(),
+  person(),
+  faqPage(faqs),
+  breadcrumbList(crumbs),
+];
+---
+<BaseLayout title={title} description={description} path={path} jsonLd={jsonLd}>
+  <PageHero
+    eyebrow="About us"
+    title="About Unique Driving School & Instructor Tenzin Woeser"
+    lead="A certified local driving school that understands our community — because we’re part of it. Patient teaching, in your language, from someone who’s helped many first-time drivers earn their license."
+    crumbs={crumbs}
+    chips={['NYS-certified instructor', `DMV #${site.license.number}`, '7 languages']}
+    message="Hi Unique Driving School, I'd like to learn more about your lessons."
+  />
+
+  <section class="section">
+    <div class="container split">
+      <div class="prose">
+        <h2>Meet Tenzin Woeser</h2>
+        <p>
+          Tenzin Woeser is the owner and lead instructor of Unique Driving School and a
+          <strong> New York State–certified driving instructor</strong>. Tenzin has
+          guided many new drivers — including people driving for the very first time —
+          from their learner permit all the way to passing the road test.
+        </p>
+        <p>
+          What makes the biggest difference is patience and language. When a lesson is
+          taught in the language you think in, everything becomes clearer, calmer, and
+          less stressful — and you learn faster.
+        </p>
+
+        <h2>Part of the neighborhood</h2>
+        <p>
+          Unique Driving School serves the Nepali, Tibetan, Bhutanese and South Asian
+          families of Woodside, Jackson Heights and Elmhurst, along with everyone else in
+          Queens. We know that getting your license is a big step toward work, family,
+          and independence — and we treat it that way.
+        </p>
+
+        <h2>Why students trust us</h2>
+        <CheckList
+          items={[
+            'A New York State–<strong>licensed</strong> driving school (DMV #' + site.license.number + ')',
+            'A <strong>NYS-certified</strong> lead instructor',
+            'Instruction in <strong>7 languages</strong>, including a certified Tibetan instructor',
+            'Patient, judgment-free teaching for first-time drivers',
+            'Open 7 days a week, 9 AM–9 PM',
+          ]}
+        />
+      </div>
+
+      <aside class="instructor-card">
+        <!-- TODO(client): replace the initials avatar with a real, high-quality photo
+             of Tenzin (and/or the training car). A real photo is the single highest-ROI
+             trust element on the site. -->
+        <div class="avatar" aria-hidden="true">{initials}</div>
+        <p class="instructor-name">{site.owner.name}</p>
+        <p class="instructor-role">{site.owner.credential}</p>
+        <div class="instructor-seal">
+          <Icon name="certificate" size={20} />
+          <span>NYS DMV Licensed · #{site.license.number}</span>
+        </div>
+        <a class="btn btn--accent btn--block" href={`tel:${site.phone.tel}`}>
+          <Icon name="phone" size={18} /> Call {site.phone.display}
+        </a>
+      </aside>
+    </div>
+  </section>
+
+  <FAQ items={faqs} title="About us — questions & answers" />
+
+  <CTASection
+    eyebrow="Come learn with us"
+    title="Ready to start with a school you can trust?"
+    text="Call or message us today. We’ll answer your questions in your language and help you take the first step."
+  />
+</BaseLayout>
+
+<style>
+  .instructor-card {
+    padding: 1.75rem 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-sm);
+    text-align: center;
+  }
+  .avatar {
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 1rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(150deg, var(--navy-700), var(--navy-950));
+    color: var(--accent);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 2rem;
+    letter-spacing: 0.02em;
+  }
+  .instructor-name {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: var(--ink);
+  }
+  .instructor-role {
+    color: var(--ink-muted);
+    font-size: 0.9rem;
+    margin-top: 0.2rem;
+  }
+  .instructor-seal {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 1rem 0 1.25rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: var(--radius-pill);
+    background: var(--accent-050);
+    border: 1px solid #f6d99b;
+    color: var(--accent-ink);
+    font-weight: 700;
+    font-size: 0.82rem;
+  }
+</style>

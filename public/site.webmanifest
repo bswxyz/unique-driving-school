@@ -1,0 +1,14 @@
+{
+  "name": "Unique Driving School",
+  "short_name": "Unique Driving",
+  "description": "NYS-licensed driving school in Woodside, Queens — multilingual driving lessons.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#101a3c",
+  "icons": [
+    { "src": "/icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512" },
+    { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" }
+  ]
+}

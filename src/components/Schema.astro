@@ -1,0 +1,18 @@
+---
+/**
+ * Renders one JSON-LD graph. Pass the array of schema nodes built with the
+ * helpers in src/lib/schema.ts. `<` is escaped so data can never break out of
+ * the <script> element.
+ */
+interface Props {
+  nodes: Record<string, unknown>[];
+}
+const { nodes } = Astro.props;
+
+const payload = {
+  '@context': 'https://schema.org',
+  '@graph': nodes,
+};
+const json = JSON.stringify(payload).replace(/</g, '\\u003c');
+---
+<script type="application/ld+json" is:inline set:html={json} />

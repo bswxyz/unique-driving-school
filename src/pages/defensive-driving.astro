@@ -1,0 +1,167 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CheckList from '../components/CheckList.astro';
+import FAQ from '../components/FAQ.astro';
+import CTASection from '../components/CTASection.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+import { localBusiness, person, course, faqPage, breadcrumbList } from '../lib/schema';
+
+const path = '/defensive-driving';
+const title = 'Defensive Driving Queens | Point & Insurance Reduction';
+const description =
+  '6-hour NYS-approved defensive driving course (PIRP) in Woodside, Queens. 10% insurance cut for 3 years and reduce up to 4 points toward a suspension.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Defensive Driving (6-Hour)', href: path },
+];
+
+const faqs = [
+  {
+    q: 'How much can I save on my insurance?',
+    a: 'Completing an approved defensive driving course gives you a 10% reduction on the base rate of your auto-insurance liability, no-fault and collision premiums for three years. The discount applies to the base rate only — not to surcharges from tickets or accidents — and the principal operator of the vehicle must complete the course.',
+  },
+  {
+    q: 'Does this remove points from my driving record?',
+    a: 'No. The course does not erase tickets or remove points from your driving record. It can reduce up to 4 points that count toward a license suspension (a suspension can apply at 11 or more points within 18 months). The point reduction can be used once every 18 months.',
+  },
+  {
+    q: 'How often can I take the course?',
+    a: 'To keep your insurance discount, you take an approved course again about every 3 years. The point reduction is separate and can be used once every 18 months.',
+  },
+  {
+    q: 'Is there a test at the end?',
+    a: 'No. There is no exam — you simply complete the approximately 6 hours of the NYS-approved course.',
+  },
+  {
+    q: 'Can I take the course in my language?',
+    a: 'Yes. We teach in English, Hindi, Urdu, Nepali, Bengali, Bhutanese (Dzongkha) and Tibetan, so you understand the material clearly.',
+  },
+];
+
+const jsonLd = [
+  localBusiness(),
+  person(),
+  course({
+    name: '6-Hour Defensive Driving Course (Point & Insurance Reduction Program)',
+    description:
+      'NYS-approved 6-hour defensive driving course (Point & Insurance Reduction Program / PIRP). Completing it provides a 10% reduction on the base rate of auto insurance for three years and can reduce up to 4 points that count toward a license suspension.',
+    path,
+    workload: 'PT6H',
+  }),
+  faqPage(faqs),
+  breadcrumbList(crumbs),
+];
+
+const benefits = [
+  {
+    icon: 'shield',
+    title: 'Lower insurance for 3 years',
+    text: 'A 10% reduction on the base rate of your liability, no-fault and collision premiums — for three full years.',
+  },
+  {
+    icon: 'certificate',
+    title: 'Protect your license',
+    text: 'Reduce up to 4 points that count toward a license suspension, helping you stay under the 11-point threshold.',
+  },
+  {
+    icon: 'clock',
+    title: 'No test, no stress',
+    text: 'About 6 hours, NYS-approved, with no final exam — taught patiently in the language you prefer.',
+  },
+];
+---
+<BaseLayout title={title} description={description} path={path} jsonLd={jsonLd}>
+  <PageHero
+    eyebrow="Point & Insurance Reduction Program"
+    title="6-Hour Defensive Driving Course in Queens (Point & Insurance Reduction)"
+    lead="Lower your car insurance and protect your license in one NYS-approved course. Take it with us in Woodside — in your language, 7 days a week."
+    crumbs={crumbs}
+    chips={['10% insurance cut', '3 years', 'Reduce up to 4 points', 'No exam']}
+    message="Hi Unique Driving School, I'd like to sign up for the 6-hour defensive driving course."
+  />
+
+  <section class="section">
+    <div class="container">
+      <h2 class="visually-hidden">What the defensive driving course gives you</h2>
+      <div class="card-list cols-3">
+        {
+          benefits.map((b) => (
+            <div class="info-card">
+              <span class="ic-icon"><Icon name={b.icon} size={22} /></span>
+              <h3>{b.title}</h3>
+              <p>{b.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section on-tint">
+    <div class="container split">
+      <div class="prose">
+        <h2>How the defensive driving course works</h2>
+        <p>
+          The 6-hour defensive driving course — also called the Point &amp; Insurance
+          Reduction Program (PIRP) — is a New York State–approved class that teaches
+          safer driving habits. There’s no test at the end. When you finish, two
+          separate benefits apply.
+        </p>
+
+        <h3>The insurance benefit</h3>
+        <p>
+          You receive a <strong>10% reduction on the base rate</strong> of your auto
+          insurance — the liability, no-fault and collision portions — for
+          <strong> three years</strong>. The reduction applies to the base rate only,
+          not to surcharges from tickets or accidents, and the principal operator of the
+          vehicle must complete the course. To keep the discount, you take an approved
+          course again about every three years.
+        </p>
+
+        <h3>The point benefit</h3>
+        <p>
+          The course can <strong>reduce up to 4 points</strong> that count toward a
+          license suspension (a suspension can apply at 11 or more points within 18
+          months). This point reduction can be used once every 18 months.
+        </p>
+
+        <div class="callout callout--green" style="margin-top:1.25rem">
+          <h3>An honest note about points</h3>
+          <p>
+            This course <strong>does not erase tickets or remove points from your driving
+            record.</strong> The point reduction only counts toward the suspension
+            threshold — it doesn’t clear convictions or change your record.
+          </p>
+        </div>
+      </div>
+
+      <aside class="callout callout--accent">
+        <h3>Who should take it?</h3>
+        <CheckList
+          color="accent"
+          items={[
+            'Any licensed driver who wants to lower their insurance',
+            'Drivers with points who want to protect their license',
+            'Safe drivers who simply want the 3-year discount',
+          ]}
+        />
+        <p style="margin-top:1rem"><strong>Pricing:</strong> Call for current pricing</p>
+        <p style="margin-top:0.75rem">
+          <a class="btn btn--accent btn--block" href={`tel:${site.phone.tel}`}>Call {site.phone.display}</a>
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <FAQ items={faqs} title="Defensive driving — questions & answers" />
+
+  <CTASection
+    eyebrow="Register today"
+    title="Lower your insurance — register now"
+    text="Call us to book the 6-hour defensive driving course. We’ll explain everything in your language and get you signed up."
+    message="Hi Unique Driving School, when is your next defensive driving course?"
+  />
+</BaseLayout>
