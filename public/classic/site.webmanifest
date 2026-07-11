@@ -1,0 +1,14 @@
+{
+  "name": "Unique Driving School",
+  "short_name": "Unique Driving",
+  "description": "NYS-licensed driving school in Woodside, Queens. 5-Hour Class, Defensive Driving, and lessons in your language.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#12100e",
+  "theme_color": "#12100e",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
