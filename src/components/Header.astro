@@ -1,5 +1,5 @@
 ---
-import { site, telHref } from '../data/site';
+import { site, telHref, link, BASE_PATH } from '../data/site';
 import Icon from './Icon.astro';
 
 const nav = [
@@ -10,13 +10,15 @@ const nav = [
   { href: '/contact', label: 'Contact' },
 ];
 
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+// Strip the deploy base so active-state matching works against raw routes.
+const path =
+  Astro.url.pathname.replace(BASE_PATH, '').replace(/\/$/, '') || '/';
 const isActive = (href: string) =>
   path === href || (href !== '/' && path.startsWith(href));
 ---
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="/">
+    <a class="brand" href={link('/')}>
       <span class="brand-badge" aria-hidden="true">
         <Icon name="wheel" size={24} />
       </span>
@@ -30,7 +32,7 @@ const isActive = (href: string) =>
       {
         nav.map((i) => (
           <a
-            href={i.href}
+            href={link(i.href)}
             class:list={['nav-link', { active: isActive(i.href) }]}
             aria-current={isActive(i.href) ? 'page' : undefined}
           >
@@ -56,7 +58,7 @@ const isActive = (href: string) =>
             {
               nav.map((i) => (
                 <a
-                  href={i.href}
+                  href={link(i.href)}
                   class:list={['nav-m-link', { active: isActive(i.href) }]}
                   aria-current={isActive(i.href) ? 'page' : undefined}
                 >

@@ -1,0 +1,281 @@
+---
+/**
+ * The Journey — signature "road-line" scroll component.
+ * A real driving-school sequence (Permit → Lessons → Road-Test Ready → Licensed)
+ * laid out as a road: a green "paved" progress fill and a small car ride the line
+ * in sync with scroll, and each mile-marker node lights up as you reach it.
+ *
+ * Zero JS. Motion is driven entirely by CSS scroll-linked animations
+ * (view-timeline), guarded by @supports + prefers-reduced-motion so that
+ * unsupported browsers and reduced-motion users get the full journey drawn
+ * statically — nothing is ever hidden or dependent on animation.
+ */
+import Icon from './Icon.astro';
+
+const milestones = [
+  {
+    n: '01',
+    title: 'Get your learner permit',
+    text: 'Everyone starts here. Study the New York driver’s manual with us — in your language — and pass the written permit test. You just need to be 16 or older.',
+    tag: 'Start here',
+  },
+  {
+    n: '02',
+    title: 'Lessons & your 5-hour class',
+    text: 'Practice behind the wheel with a calm, patient instructor at your own pace. We also run the state-required 5-hour pre-licensing class and issue your official MV-278 certificate.',
+  },
+  {
+    n: '03',
+    title: 'Get road-test ready',
+    text: 'We rehearse the exact maneuvers the examiner looks for — parking, turns, signaling, lane changes — until the road test feels routine instead of scary.',
+  },
+  {
+    n: '04',
+    title: 'Pass & drive licensed',
+    text: 'Take your NYS road test with confidence, get your license, and drive knowing you were taught the right way from the very first lesson.',
+    tag: 'The goal',
+  },
+];
+---
+<section class="journey section" id="journey" aria-labelledby="journey-h">
+  <div class="container">
+    <div class="section-head center">
+      <p class="eyebrow">The journey</p>
+      <h2 id="journey-h">From nervous first‑timer to licensed driver</h2>
+      <p class="lead">
+        Four milestones — and we guide you through every one, in your language and
+        at your pace. Here’s the road ahead.
+      </p>
+    </div>
+
+    <div class="road">
+      <div class="road-track" aria-hidden="true">
+        <span class="road-fill"></span>
+        <span class="road-car"><Icon name="car" size={20} /></span>
+      </div>
+
+      <ol class="milestones" role="list">
+        {
+          milestones.map((m, i) => (
+            <li class:list={['ms', i % 2 ? 'ms--right' : 'ms--left']}>
+              <span class="ms-node" aria-hidden="true">{m.n}</span>
+              <div class="ms-card">
+                {m.tag && <span class="ms-tag">{m.tag}</span>}
+                <h3>{m.title}</h3>
+                <p>{m.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .journey {
+    --rail: 26px;            /* x-position of the road on mobile */
+    --asphalt: #22262e;      /* road surface */
+    --dash: rgba(255, 255, 255, 0.55);
+    --node-idle: #ffffff;
+    --node-idle-ring: var(--border-strong);
+    background:
+      radial-gradient(900px 420px at 92% 4%, rgba(28, 140, 91, 0.06), transparent 60%),
+      var(--bg);
+  }
+
+  .road {
+    position: relative;
+    max-width: 720px;
+    margin-inline: auto;
+  }
+
+  /* ---- The road itself (asphalt + dashed centre line) ---- */
+  .road-track {
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    left: calc(var(--rail) - 4px);
+    width: 8px;
+    border-radius: var(--radius-pill);
+    background:
+      repeating-linear-gradient(
+          to bottom,
+          var(--dash) 0 10px,
+          transparent 10px 24px
+        )
+        center / 2px 100% no-repeat,
+      var(--asphalt);
+    box-shadow: 0 0 0 1px rgba(16, 24, 40, 0.08);
+  }
+
+  /* Green "paved" progress. Default = fully drawn (static fallback). */
+  .road-fill {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    transform-origin: top center;
+    transform: scaleY(1);
+    background: linear-gradient(to bottom, #34a65f, var(--green));
+    box-shadow: 0 0 14px -2px rgba(28, 140, 91, 0.5);
+  }
+
+  /* The travelling car marker. Hidden unless scroll-linked motion is available. */
+  .road-car {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    translate: -50% -50%;
+    z-index: 1;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--accent-ink);
+    box-shadow: 0 6px 16px -4px rgba(245, 165, 36, 0.8), 0 0 0 4px var(--bg);
+  }
+
+  /* ---- Mile-marker rows ---- */
+  .milestones {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: clamp(1.4rem, 1rem + 2vw, 2.6rem);
+  }
+  .ms {
+    position: relative;
+    padding-left: calc(var(--rail) + 34px);
+    min-height: 44px;
+  }
+  .ms-node {
+    position: absolute;
+    top: 0;
+    left: calc(var(--rail) - 21px);
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.95rem;
+    /* Default (fallback) = "reached": amber marker. */
+    background: var(--accent);
+    color: var(--accent-ink);
+    box-shadow: 0 0 0 5px var(--bg), 0 0 0 6px rgba(245, 165, 36, 0.35);
+  }
+
+  .ms-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.15rem 1.3rem 1.25rem;
+    box-shadow: var(--shadow-sm);
+  }
+  .ms-tag {
+    display: inline-block;
+    margin-bottom: 0.55rem;
+    padding: 0.2rem 0.65rem;
+    border-radius: var(--radius-pill);
+    background: var(--accent-050);
+    color: var(--accent-700);
+    border: 1px solid #f6d99b;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .ms-card h3 {
+    font-size: 1.16rem;
+  }
+  .ms-card p {
+    margin-top: 0.4rem;
+    color: var(--ink-soft);
+    font-size: 0.96rem;
+  }
+
+  /* ---- Desktop: centre the road, alternate cards left / right ---- */
+  @media (min-width: 820px) {
+    .road-track {
+      left: 50%;
+      translate: -50% 0;
+    }
+    .ms {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 76px;
+      padding-left: 0;
+    }
+    .ms-node {
+      left: 50%;
+      translate: -50% 0;
+      top: 4px;
+    }
+    .ms--left .ms-card {
+      grid-column: 1;
+      text-align: right;
+    }
+    .ms--right .ms-card {
+      grid-column: 2;
+    }
+  }
+
+  /* ---- Scroll-linked motion (progressive enhancement only) ---- */
+  @supports (animation-timeline: view()) and (animation-range: entry) {
+    @media (prefers-reduced-motion: no-preference) {
+      .road {
+        view-timeline: --road block;
+      }
+      .road-fill {
+        transform: scaleY(0);
+        animation: road-fill linear both;
+        animation-timeline: --road;
+        animation-range: entry 88% exit 22%;
+      }
+      .road-car {
+        display: grid;
+        animation: road-ride linear both;
+        animation-timeline: --road;
+        animation-range: entry 88% exit 22%;
+      }
+      .ms {
+        view-timeline: --ms block;
+      }
+      .ms-node {
+        animation: node-arrive linear both;
+        animation-timeline: --ms;
+        animation-range: cover 40% cover 56%;
+      }
+    }
+  }
+
+  @keyframes road-fill {
+    to {
+      transform: scaleY(1);
+    }
+  }
+  @keyframes road-ride {
+    from {
+      top: 0%;
+    }
+    to {
+      top: 100%;
+    }
+  }
+  @keyframes node-arrive {
+    from {
+      background: var(--node-idle);
+      color: var(--ink-muted);
+      box-shadow: 0 0 0 5px var(--bg), 0 0 0 6px var(--node-idle-ring);
+    }
+    to {
+      background: var(--accent);
+      color: var(--accent-ink);
+      box-shadow: 0 0 0 5px var(--bg), 0 0 0 6px rgba(245, 165, 36, 0.35);
+    }
+  }
+</style>

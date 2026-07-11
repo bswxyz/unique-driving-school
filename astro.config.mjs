@@ -1,12 +1,17 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import { SITE_URL } from './src/data/site';
+import { SITE_ORIGIN, BASE_PATH } from './src/data/site';
 
 // https://astro.build/config
 export default defineConfig({
-  // TODO(client): SITE_URL lives in src/data/site.ts — replace with the real
-  // production domain before launch so canonicals + sitemap are correct.
-  site: SITE_URL,
+  // GitHub Pages project site: https://bswxyz.github.io/unique-driving-school/
+  // Origin + base both live in src/data/site.ts (single source of truth).
+  // Built output goes to ./docs so Pages serves straight from the branch + /docs
+  // (matches the sibling Parable repos). At launch on the real domain, set
+  // BASE_PATH = '' in site.ts and everything follows.
+  site: SITE_ORIGIN,
+  base: BASE_PATH,
+  outDir: './docs',
   trailingSlash: 'ignore',
   build: {
     format: 'directory',

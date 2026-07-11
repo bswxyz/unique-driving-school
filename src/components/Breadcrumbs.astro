@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import { link } from '../data/site';
 
 interface Props {
   items: { name: string; href: string }[];
@@ -17,7 +18,7 @@ const { items } = Astro.props;
               <span aria-current="page">{item.name}</span>
             ) : (
               <>
-                <a href={item.href}>{item.name}</a>
+                <a href={link(item.href)}>{item.name}</a>
                 <Icon name="chevron" size={15} />
               </>
             )}

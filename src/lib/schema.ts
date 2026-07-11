@@ -187,7 +187,9 @@ export function faqPage(items: FaqItem[]): Json {
 
 export interface Crumb {
   name: string;
-  path: string;
+  /** Route path, e.g. '/about'. `href` is accepted as an alias (pages use it). */
+  path?: string;
+  href?: string;
 }
 
 export function breadcrumbList(items: Crumb[]): Json {
@@ -197,7 +199,7 @@ export function breadcrumbList(items: Crumb[]): Json {
       '@type': 'ListItem',
       position: i + 1,
       name: c.name,
-      item: absUrl(c.path),
+      item: absUrl(c.path ?? c.href ?? '/'),
     })),
   };
 }

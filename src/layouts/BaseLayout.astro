@@ -2,7 +2,7 @@
 import '@fontsource-variable/inter';
 import '@fontsource-variable/hanken-grotesk';
 import '../styles/global.css';
-import { site, absUrl } from '../data/site';
+import { site, absUrl, link } from '../data/site';
 import SEO from '../components/SEO.astro';
 import Schema from '../components/Schema.astro';
 import Header from '../components/Header.astro';
@@ -40,9 +40,9 @@ const image = absUrl(ogImage);
     <meta name="theme-color" content="#ffffff" />
     <meta name="format-detection" content="telephone=yes" />
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href={link('/favicon.svg')} />
+    <link rel="apple-touch-icon" href={link('/apple-touch-icon.png')} />
+    <link rel="manifest" href={link('/site.webmanifest')} />
 
     <SEO
       title={title}

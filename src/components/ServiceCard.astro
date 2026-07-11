@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import { link } from '../data/site';
 import type { ServiceEntry } from '../data/site';
 
 interface Props {
@@ -27,7 +28,7 @@ const { service, features = [], tag, featured = false } = Astro.props;
       </ul>
     )
   }
-  <a class="sc-link" href={`/${service.slug}`}>
+  <a class="sc-link" href={link(`/${service.slug}`)}>
     Learn more<span class="visually-hidden"> about {service.title}</span>
     <Icon name="arrow" size={18} />
   </a>

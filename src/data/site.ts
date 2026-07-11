@@ -15,9 +15,19 @@
  *   - Geo: 40.74592, -73.89714
  */
 
-// TODO(client): replace with the real production domain before launch.
-// Canonicals + sitemap + og:url all derive from this. No trailing slash.
-export const SITE_URL = 'https://www.uniquedrivingschool.nyc';
+// --- Deployment target ---------------------------------------------------
+// This showcase build is hosted as a GitHub Pages *project site*, so it lives
+// under a sub-path. `site` (origin) + `base` (sub-path) in astro.config both
+// import from here, and canonicals/sitemap/OG/schema derive from SITE_URL.
+//
+// TODO(client): at launch on the real custom domain, set:
+//   SITE_ORIGIN = 'https://www.uniquedrivingschool.nyc'
+//   BASE_PATH   = ''
+// …and everything (canonicals, sitemap, internal links) follows automatically.
+export const SITE_ORIGIN = 'https://bswxyz.github.io';
+export const BASE_PATH = '/unique-driving-school';
+/** Absolute origin + base — used for canonical, sitemap, OG, JSON-LD @ids. No trailing slash. */
+export const SITE_URL = `${SITE_ORIGIN}${BASE_PATH}`;
 
 export interface LanguageEntry {
   /** English display name */
@@ -183,10 +193,23 @@ export function activeSocials(): string[] {
   return Object.values(site.socials).filter((v): v is string => Boolean(v));
 }
 
-/** Absolute URL builder for canonicals / og / schema */
+/** Absolute URL builder for canonicals / og / schema (includes origin + base). */
 export function absUrl(path = '/'): string {
   const clean = path.startsWith('/') ? path : `/${path}`;
   return `${SITE_URL}${clean === '/' ? '' : clean.replace(/\/$/, '')}`;
+}
+
+/**
+ * Internal href/asset builder that respects the deploy base path.
+ * Use for EVERY same-site link and public asset (`link('/about')`,
+ * `link('/favicon.svg')`). External URLs, `tel:`, `mailto:` and in-page
+ * anchors are returned unchanged so it is always safe to wrap.
+ */
+export function link(path = '/'): string {
+  if (!path) return `${BASE_PATH}/`;
+  if (/^([a-z]+:|\/\/|#)/i.test(path)) return path; // external / protocol / anchor
+  if (path === '/') return `${BASE_PATH}/`;
+  return `${BASE_PATH}${path.startsWith('/') ? path : `/${path}`}`;
 }
 
 export type Site = typeof site;

@@ -4,6 +4,7 @@ import CallButtons from '../components/CallButtons.astro';
 import TrustBadges from '../components/TrustBadges.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import LanguageBand from '../components/LanguageBand.astro';
+import Journey from '../components/Journey.astro';
 import ReviewStrip from '../components/ReviewStrip.astro';
 import MapBlock from '../components/MapBlock.astro';
 import CTASection from '../components/CTASection.astro';
@@ -75,24 +76,6 @@ const whyUs = [
     icon: 'clock',
     title: 'Open 7 days, 9 to 9',
     text: 'Early mornings, evenings and weekends. Book lessons around work and family — every day of the week.',
-  },
-];
-
-const steps = [
-  {
-    n: '1',
-    title: 'Get your learner permit',
-    text: 'Pass the written test (16+). We help you study the NY driver’s manual in your language so you pass the first time.',
-  },
-  {
-    n: '2',
-    title: 'Take the 5-hour class',
-    text: 'New York requires this class before your road test. We run it and issue your MV-278 completion certificate.',
-  },
-  {
-    n: '3',
-    title: 'Lessons & road test',
-    text: 'Practice behind the wheel with a patient instructor, then get ready to take your NYS road test with confidence.',
   },
 ];
 
@@ -221,24 +204,8 @@ const jsonLd = [
   <!-- LANGUAGE BAND -->
   <LanguageBand />
 
-  <!-- HOW IT WORKS -->
-  <section class="section">
-    <div class="container">
-      <div class="section-head center">
-        <p class="eyebrow">How it works</p>
-        <h2>Three simple steps to your license</h2>
-      </div>
-      <ol class="steps-grid">
-        {steps.map((s) => (
-          <li class="step-card reveal">
-            <span class="step-n">{s.n}</span>
-            <h3>{s.title}</h3>
-            <p>{s.text}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
+  <!-- THE JOURNEY (signature road-line) -->
+  <Journey />
 
   <!-- REVIEWS -->
   <ReviewStrip />
@@ -459,45 +426,6 @@ const jsonLd = [
     font-size: 0.95rem;
   }
 
-  /* STEPS */
-  .steps-grid {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1rem;
-    counter-reset: step;
-  }
-  .step-card {
-    position: relative;
-    padding: 1.6rem 1.5rem 1.5rem;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-  }
-  .step-n {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: var(--accent);
-    color: var(--accent-ink);
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 1.2rem;
-    margin-bottom: 0.9rem;
-  }
-  .step-card h3 {
-    font-size: 1.12rem;
-    margin-bottom: 0.4rem;
-  }
-  .step-card p {
-    color: var(--ink-soft);
-    font-size: 0.95rem;
-  }
-
   /* VISIT */
   .visit-grid {
     display: grid;
@@ -551,9 +479,6 @@ const jsonLd = [
     }
     .why-grid {
       grid-template-columns: repeat(2, 1fr);
-    }
-    .steps-grid {
-      grid-template-columns: repeat(3, 1fr);
     }
   }
   @media (min-width: 940px) {

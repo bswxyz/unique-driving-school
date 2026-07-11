@@ -1,0 +1,199 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CheckList from '../components/CheckList.astro';
+import Icon from '../components/Icon.astro';
+import { site, link } from '../data/site';
+import { organization, breadcrumbList } from '../lib/schema';
+
+const path = '/guide';
+const title = 'How this site was built — Build notes | Unique Driving School';
+const description =
+  'Build notes for the Unique Driving School website: the design system, the one signature interaction (The Journey road-line), the stack, and the process. Part of the Parable design series.';
+
+const jsonLd = [
+  organization(),
+  breadcrumbList([
+    { name: 'Home', path: '/' },
+    { name: 'Build notes', path },
+  ]),
+];
+---
+<BaseLayout title={title} description={description} path={path} jsonLd={jsonLd}>
+  <section class="guide-hero on-navy">
+    <div class="container">
+      <a class="guide-back" href={link('/')}>
+        <Icon name="chevron" size={16} /> Unique Driving School
+      </a>
+      <p class="eyebrow eyebrow--light">Build notes</p>
+      <h1>How this site was built</h1>
+      <p class="lead guide-hero-lead">
+        This page is for the curious — designers, developers and fellow builders.
+        It documents the thinking behind this site: the design system, the one
+        signature interaction, and the tools and process used to make it.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose guide-prose">
+      <h2>The Parable series</h2>
+      <p>
+        This site is one entry in <strong>Parable</strong> — a series of visually
+        distinct, fully functional marketing sites, each built to push web design
+        and motion craft while staying genuinely useful. Most entries are fictional
+        products chosen for their visual ambition. This one is different: it’s a
+        <strong>real, working driving school</strong>. So the guiding rule flipped.
+        Every visual decision had to earn its place by serving trust, clarity and
+        one thing above all — helping a nervous first-timer pick up the phone and
+        book a lesson. Ambition here is in service of that, never at its expense.
+      </p>
+
+      <h2>MILESTONE — why a driving school earned a “journey”</h2>
+      <p>
+        The organizing idea is that <strong>the site is the drive itself</strong>.
+        That metaphor is only worth using because it’s true: getting licensed in
+        New York is a real, ordered sequence — learner permit → lessons and the
+        5-hour class → road-test ready → licensed. Because those steps genuinely
+        happen in order, a road you travel isn’t decoration. It’s the clearest way
+        to show someone exactly where they are and what comes next.
+      </p>
+      <p>
+        That’s the site’s single signature move: the <strong>“The Journey”</strong>
+        section, where a paved road and a small car advance as you scroll, and each
+        numbered mile-marker lights up as you reach it. It’s the one place the site
+        raises its voice. Everything else — cards, type, spacing — stays quiet in
+        support of it.
+      </p>
+
+      <h2>The design system</h2>
+      <p>
+        Five deliberate colors, not one accent on black: a deep
+        <strong>navy</strong> anchor, a single <strong>amber-gold</strong> reserved
+        strictly for actions (tap-to-call, the sticky call bar, the license seal), a
+        supporting <strong>green</strong> for “included / reached” states, a
+        near-white surface, and dark ink. Type is
+        <strong>Hanken Grotesk</strong> for display and <strong>Inter</strong> for
+        body — warm and legible, because a worried parent reading this needs it to
+        feel calm, not clinical. Both fonts are self-hosted, so nothing waits on an
+        external server.
+      </p>
+      <p>
+        It deliberately avoids the three patterns that make AI-built sites look
+        interchangeable: warm-cream-plus-serif-plus-terracotta; near-black with one
+        acid accent; and hairline-rule newspaper columns. None of them appears here.
+      </p>
+
+      <h2>How it’s built</h2>
+      <CheckList
+        items={[
+          '<strong>Astro</strong>, static output — essentially <strong>zero JavaScript</strong> shipped. The whole site is HTML and CSS.',
+          'The road-line signature runs on <strong>CSS scroll-driven animation</strong> (<code>animation-timeline</code>), not JavaScript — so it costs almost nothing on a phone.',
+          'It degrades gracefully: browsers without scroll-timeline support, and anyone with <strong>reduced motion</strong> on, get the full road drawn statically instead of animated.',
+          'Accessibility floor: visible keyboard focus, <strong>WCAG AA</strong> contrast, real alt text, and <code>LocalBusiness</code> schema for search engines.',
+          'Hosted free on <strong>GitHub Pages</strong>.',
+        ]}
+      />
+
+      <div class="callout callout--accent guide-callout">
+        <h3>An honest note on tools</h3>
+        <p>
+          The original brief for this entry imagined a 3D steering-wheel hero and an
+          ambient hero video (generated with Higgsfield), plus interaction research
+          via Mobbin. For a driving school — an audience that’s overwhelmingly on
+          phones, and whose entire value is trust — a heavy 3D-and-video hero would
+          have worked against the goal. So this build deliberately skipped them in
+          favor of a fast, quiet page and one lightweight CSS signature. What was
+          actually used: <strong>Claude Code (Opus 4.8)</strong> for the design and
+          build, <strong>Astro</strong> for the static site, and hand-written CSS for
+          the motion. No stock faces, invented reviews or made-up stats were used —
+          anything not yet supplied by the client is shown as an honest placeholder.
+        </p>
+      </div>
+
+      <h2>Three passes</h2>
+      <h3>Pass 1 — structure &amp; truth</h3>
+      <p>
+        Real facts only. The business name, address, phone, DMV license
+        (#{site.license.number}) and the seven teaching languages are all verified.
+        Nothing is invented: prices read “call for current pricing,” the instructor
+        shows an initials avatar until a real photo is supplied, and reviews show an
+        honest “be our first review” state. Responsive from small phones up.
+      </p>
+      <h3>Pass 2 — craft &amp; performance</h3>
+      <p>
+        The road-line motion was polished and the asset budget kept tiny —
+        self-hosted fonts, no video, near-zero JavaScript — because this audience is
+        disproportionately on phones. Then an accessibility pass: contrast, reduced
+        motion, focus states and alt text.
+      </p>
+      <h3>Pass 3 — final finish</h3>
+      <p>
+        Micro-interactions, a favicon, a social-preview image, an in-voice 404, a
+        cross-browser sanity check, and a last read of every line of copy out loud —
+        written for someone nervous about their road test, not for a design-awards
+        panel.
+      </p>
+
+      <p class="guide-colophon">
+        Designed &amp; built with Claude Code as part of the Parable series.
+        <a href={link('/')}>← Back to Unique Driving School</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .guide-hero {
+    background: linear-gradient(160deg, var(--navy-800), var(--navy-950));
+    padding-block: clamp(1.5rem, 1rem + 2vw, 2.5rem) clamp(2.5rem, 2rem + 3vw, 4rem);
+  }
+  .guide-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: var(--ink-on-navy-soft);
+    text-decoration: none;
+    font-weight: 650;
+    font-size: 0.9rem;
+    margin-bottom: 1.1rem;
+  }
+  .guide-back:hover {
+    color: #fff;
+  }
+  .guide-back :global(svg) {
+    transform: rotate(180deg);
+  }
+  .guide-hero h1 {
+    color: #fff;
+    margin-top: 0.5rem;
+    max-width: 20ch;
+  }
+  .guide-hero-lead {
+    margin-top: 1rem;
+    max-width: 60ch;
+    color: var(--ink-on-navy-soft);
+  }
+  .guide-prose > h2 {
+    margin-top: 2.1rem;
+  }
+  .guide-prose > h2:first-child {
+    margin-top: 0;
+  }
+  .guide-callout {
+    margin: 1.6rem 0;
+  }
+  .guide-callout h3 {
+    margin-top: 0;
+  }
+  .guide-colophon {
+    margin-top: 2.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.92rem;
+    color: var(--ink-muted);
+  }
+  .guide-colophon a {
+    font-weight: 650;
+    white-space: nowrap;
+  }
+</style>

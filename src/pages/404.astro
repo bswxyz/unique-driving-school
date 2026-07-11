@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CallButtons from '../components/CallButtons.astro';
-import { site } from '../data/site';
+import { site, link } from '../data/site';
 
 const title = 'Page not found | Unique Driving School';
 const description = 'The page you were looking for could not be found.';
@@ -16,11 +16,11 @@ const description = 'The page you were looking for could not be found.';
         we’re open 7 days a week.
       </p>
       <ul class="nf-links">
-        <li><a href="/">Home</a></li>
-        <li><a href="/five-hour-class">5-Hour Class</a></li>
-        <li><a href="/defensive-driving">Defensive Driving</a></li>
-        <li><a href="/driving-lessons">Driving Lessons</a></li>
-        <li><a href="/contact">Contact</a></li>
+        <li><a href={link('/')}>Home</a></li>
+        <li><a href={link('/five-hour-class')}>5-Hour Class</a></li>
+        <li><a href={link('/defensive-driving')}>Defensive Driving</a></li>
+        <li><a href={link('/driving-lessons')}>Driving Lessons</a></li>
+        <li><a href={link('/contact')}>Contact</a></li>
       </ul>
       <CallButtons />
     </div>

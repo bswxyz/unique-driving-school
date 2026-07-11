@@ -5,6 +5,7 @@ import {
   emailHref,
   directionsHref,
   fullAddress,
+  link,
 } from '../data/site';
 import Icon from './Icon.astro';
 
@@ -23,7 +24,7 @@ const socials = socialDefs
   .filter((s) => Boolean(s.href));
 
 const serviceLinks = site.services.map((s) => ({
-  href: `/${s.slug}`,
+  href: link(`/${s.slug}`),
   label: s.label,
 }));
 ---
@@ -68,16 +69,16 @@ const serviceLinks = site.services.map((s) => ({
       <h2 class="footer-h">Courses & Lessons</h2>
       <ul>
         {serviceLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
-        <li><a href="/driving-lessons#packages">Lesson Packages (5 / 10 / 15)</a></li>
+        <li><a href={link('/driving-lessons#packages')}>Lesson Packages (5 / 10 / 15)</a></li>
       </ul>
     </nav>
 
     <nav class="footer-col" aria-label="Company">
       <h2 class="footer-h">School</h2>
       <ul>
-        <li><a href="/about">About & Instructor</a></li>
-        <li><a href="/reviews">Reviews</a></li>
-        <li><a href="/contact">Contact & Directions</a></li>
+        <li><a href={link('/about')}>About & Instructor</a></li>
+        <li><a href={link('/reviews')}>Reviews</a></li>
+        <li><a href={link('/contact')}>Contact & Directions</a></li>
         <li><a href={directionsHref} rel="noopener" target="_blank">Get Directions</a></li>
       </ul>
     </nav>
