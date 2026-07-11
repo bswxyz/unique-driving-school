@@ -44,8 +44,19 @@ export interface SocialLinks {
   facebook: string | null;
   instagram: string | null;
   youtube: string | null;
+  tiktok: string | null;
   /** wa.me deep link — same number as the business phone */
   whatsapp: string | null;
+}
+
+export interface VideoEntry {
+  /** YouTube video ID */
+  id: string;
+  /** Plain-language title shown on the card */
+  title: string;
+  /** Short label (language/topic) */
+  tag?: string;
+  featured?: boolean;
 }
 
 export interface ServiceEntry {
@@ -111,6 +122,12 @@ export const site = {
     days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
   },
 
+  // --- BRAND CAR PHOTO ---
+  // TODO(client): send a clean, high-res photo of the branded training car.
+  // Save it to public/car.jpg (or .webp) and set this to '/car.jpg'. The homepage
+  // car band renders automatically once this is set (nothing shows while null).
+  carPhoto: null as string | null,
+
   // --- CORE DIFFERENTIATOR: multilingual instruction ---
   languages: [
     { name: 'English', code: 'en', native: 'English' },
@@ -133,11 +150,27 @@ export const site = {
     googleBusiness: null, // TODO(client): Google Business Profile share link
     facebook: null,       // TODO(client): Facebook business page URL
     instagram: null,      // TODO(client): Instagram business handle URL
-    youtube: null,        // TODO(client): reserve/link the driving-channel handle
+    youtube: 'https://www.youtube.com/@uniquedrivingschool-nyc',
+    tiktok: 'https://www.tiktok.com/@woeser64',
     // WhatsApp deep link to the business number. TODO(client): confirm this
     // number is registered on WhatsApp before promoting it.
     whatsapp: `https://wa.me/1${RAW_PHONE}`,
   } as SocialLinks,
+
+  // --- VIDEOS (real uploads from the school's YouTube channel) ---
+  // Posters are self-hosted in /public/video/<id>.jpg; the iframe only loads
+  // on click (see VideoSection.astro). To add/replace, drop the YouTube ID
+  // here and save an <id>.jpg poster.
+  videos: [
+    {
+      id: '1ej539eQJvU',
+      title: 'Road-test tips with Tenzin — hazard lights explained',
+      tag: 'Road-test tips',
+      featured: true,
+    },
+    { id: 'sG_YtCy3Frw', title: 'A full driving lesson — in Hindi', tag: 'हिन्दी · Hindi' },
+    { id: 'kmFx3N8MfaE', title: 'How to do a pre-drive inspection', tag: 'Safety' },
+  ] as VideoEntry[],
 
   // --- SERVICES (feed nav, home cards, and Course schema) ---
   services: [

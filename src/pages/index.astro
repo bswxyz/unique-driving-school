@@ -5,6 +5,7 @@ import TrustBadges from '../components/TrustBadges.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import LanguageBand from '../components/LanguageBand.astro';
 import Journey from '../components/Journey.astro';
+import VideoSection from '../components/VideoSection.astro';
 import ReviewStrip from '../components/ReviewStrip.astro';
 import MapBlock from '../components/MapBlock.astro';
 import CTASection from '../components/CTASection.astro';
@@ -16,6 +17,7 @@ import {
   emailHref,
   directionsHref,
   fullAddress,
+  link,
 } from '../data/site';
 import {
   localBusiness,
@@ -161,6 +163,23 @@ const jsonLd = [
     </div>
   </section>
 
+  {/* BRAND CAR — renders only once a real photo is supplied (site.carPhoto) */}
+  {site.carPhoto && (
+    <section class="section-tight car-section">
+      <div class="container">
+        <figure class="car-band">
+          <img
+            src={link(site.carPhoto)}
+            alt="The Unique Driving School branded training car, used for on-road driving lessons in Woodside, Queens."
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Learn on the road in our clearly-marked training car.</figcaption>
+        </figure>
+      </div>
+    </section>
+  )}
+
   <!-- TRUST BADGES -->
   <section class="section-tight trust-section">
     <div class="container">
@@ -206,6 +225,9 @@ const jsonLd = [
 
   <!-- THE JOURNEY (signature road-line) -->
   <Journey />
+
+  <!-- WATCH & LEARN (real videos) -->
+  <VideoSection />
 
   <!-- REVIEWS -->
   <ReviewStrip />
@@ -386,6 +408,25 @@ const jsonLd = [
   .trust-section {
     background: var(--bg);
     margin-top: -1px;
+  }
+
+  /* BRAND CAR band (only rendered when a real photo is supplied) */
+  .car-band {
+    margin: 0;
+    max-width: 900px;
+    margin-inline: auto;
+  }
+  .car-band img {
+    width: 100%;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow);
+    object-fit: cover;
+  }
+  .car-band figcaption {
+    margin-top: 0.8rem;
+    text-align: center;
+    color: var(--ink-muted);
+    font-size: 0.9rem;
   }
 
   /* SERVICES */

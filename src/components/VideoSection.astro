@@ -1,0 +1,247 @@
+---
+/**
+ * Watch & learn — real videos from the school's YouTube channel.
+ * Privacy/perf-friendly "facade": we show a self-hosted poster + play button,
+ * and only load the YouTube iframe when the visitor clicks. Degrades to a plain
+ * link to the video if JS is off.
+ */
+import Icon from './Icon.astro';
+import { site, link } from '../data/site';
+
+const videos = site.videos;
+const featured = videos.find((v) => v.featured) ?? videos[0];
+const others = videos.filter((v) => v !== featured);
+const watchUrl = (id: string) => `https://www.youtube.com/watch?v=${id}`;
+const poster = (id: string) => link(`/video/${id}.jpg`);
+---
+<section class="section video-section" id="watch" aria-labelledby="watch-h">
+  <div class="container">
+    <div class="section-head center">
+      <p class="eyebrow">Watch &amp; learn</p>
+      <h2 id="watch-h">Learn from Tenzin — before your first lesson</h2>
+      <p class="lead">
+        Free road-test tips, safety walk-throughs and full lessons — including in
+        Hindi — straight from our instructor. Follow along for new videos.
+      </p>
+    </div>
+
+    <div class="video-grid">
+      <figure class="video-card video-card--featured">
+        <a
+          class="yt-facade"
+          href={watchUrl(featured.id)}
+          data-yt-id={featured.id}
+          target="_blank"
+          rel="noopener"
+          aria-label={`Play video: ${featured.title}`}
+          style={`background-image:url('${poster(featured.id)}')`}
+        >
+          <span class="yt-play" aria-hidden="true"><Icon name="play" size={30} /></span>
+        </a>
+        <figcaption>
+          {featured.tag && <span class="video-tag">{featured.tag}</span>}
+          <span class="video-title">{featured.title}</span>
+        </figcaption>
+      </figure>
+
+      <ul class="video-more" role="list">
+        {
+          others.map((v) => (
+            <li>
+              <figure class="video-card">
+                <a
+                  class="yt-facade"
+                  href={watchUrl(v.id)}
+                  data-yt-id={v.id}
+                  target="_blank"
+                  rel="noopener"
+                  aria-label={`Play video: ${v.title}`}
+                  style={`background-image:url('${poster(v.id)}')`}
+                >
+                  <span class="yt-play yt-play--sm" aria-hidden="true"><Icon name="play" size={22} /></span>
+                </a>
+                <figcaption>
+                  {v.tag && <span class="video-tag">{v.tag}</span>}
+                  <span class="video-title">{v.title}</span>
+                </figcaption>
+              </figure>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="video-follow">
+      {
+        site.socials.youtube && (
+          <a class="btn btn--navy" href={site.socials.youtube} target="_blank" rel="noopener" data-analytics="youtube">
+            <Icon name="youtube" size={20} /> YouTube
+          </a>
+        )
+      }
+      {
+        site.socials.tiktok && (
+          <a class="btn btn--outline" href={site.socials.tiktok} target="_blank" rel="noopener" data-analytics="tiktok">
+            <Icon name="tiktok" size={18} /> TikTok
+          </a>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  // Facade → real player on click. Loads YouTube only when asked to.
+  document.querySelectorAll<HTMLAnchorElement>('.yt-facade').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      const id = el.dataset.ytId;
+      if (!id) return; // no JS-target → follow the href to YouTube
+      e.preventDefault();
+      const frame = document.createElement('iframe');
+      frame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+      frame.title = el.getAttribute('aria-label') || 'YouTube video';
+      frame.allow =
+        'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      frame.allowFullscreen = true;
+      frame.loading = 'lazy';
+      frame.className = 'yt-frame';
+      el.replaceWith(frame);
+    });
+  });
+</script>
+
+<style>
+  .video-section {
+    background:
+      radial-gradient(800px 380px at 8% 0%, rgba(34, 38, 46, 0.05), transparent 60%),
+      var(--bg-subtle);
+  }
+  .video-grid {
+    max-width: 900px;
+    margin-inline: auto;
+    display: grid;
+    gap: 1.1rem;
+  }
+
+  .video-card {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+  .yt-facade {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-lg);
+    background-color: var(--asphalt, #22262e);
+    background-size: cover;
+    background-position: center;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    overflow: hidden;
+    border: 0;
+    text-decoration: none;
+  }
+  /* Scrim so the play button always has contrast on any poster */
+  .yt-facade::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(10, 18, 48, 0.15), rgba(10, 18, 48, 0.45));
+    transition: background 0.2s ease;
+  }
+  .yt-play {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--navy-900);
+    box-shadow: 0 8px 24px -6px rgba(10, 18, 48, 0.5);
+    transition: transform 0.18s ease, background 0.18s ease;
+  }
+  .yt-play--sm {
+    width: 54px;
+    height: 54px;
+  }
+  .yt-facade:hover .yt-play,
+  .yt-facade:focus-visible .yt-play {
+    transform: scale(1.08);
+    background: #fff;
+  }
+  .yt-facade:hover::before {
+    background: radial-gradient(circle at 50% 50%, rgba(10, 18, 48, 0.05), rgba(10, 18, 48, 0.35));
+  }
+  .yt-facade:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring), var(--shadow);
+  }
+
+  /* The swapped-in real player keeps the frame shape */
+  .video-grid :global(.yt-frame) {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    display: block;
+  }
+
+  figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .video-tag {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--navy-500);
+  }
+  .video-title {
+    font-weight: 650;
+    color: var(--ink);
+    line-height: 1.35;
+  }
+  .video-card--featured .video-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .video-more {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+  .video-more .video-title {
+    font-size: 0.95rem;
+  }
+
+  .video-follow {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  @media (min-width: 640px) {
+    .video-more {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .yt-play,
+    .yt-facade::before {
+      transition: none;
+    }
+  }
+</style>

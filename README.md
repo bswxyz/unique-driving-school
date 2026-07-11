@@ -12,6 +12,10 @@ and one-tap calling.
   (Permit → Lessons → Road-Test Ready → Licensed), built entirely on **CSS
   scroll-driven animation** (no JavaScript), degrading to a full static road for
   reduced-motion users and older browsers. See [`src/components/Journey.astro`](src/components/Journey.astro).
+- **Videos:** a "Watch & learn" section embeds the school's real YouTube uploads
+  (featured video of Tenzin + a Hindi lesson + a safety walk-through) as click-to-load
+  facades — self-hosted posters, and the YouTube iframe only loads on click (fast + private).
+  Managed in `src/data/site.ts` → `videos`. See [`VideoSection.astro`](src/components/VideoSection.astro).
 - **Deploy:** GitHub Pages, served from the `master` branch `/docs` folder (this is a
   Pages *project site*, so it lives under the `/unique-driving-school/` sub-path).
 - **Part of** the Parable design series — one entry among many; see the [hub](https://github.com/bswxyz/fable-hub).
@@ -101,8 +105,9 @@ fabricated data.
 | 1 | **Real domain** | `src/data/site.ts` → `SITE_ORIGIN` + `BASE_PATH` (demo uses `bswxyz.github.io/unique-driving-school`) | Set `SITE_ORIGIN` to the real domain and `BASE_PATH = ''`. Canonicals, sitemap, OG, and every internal link follow automatically. |
 | 2 | **Prices** | Not shown anywhere; copy says "Call for current pricing" | Add real prices to page copy and to `Course` `offers.price` in `src/lib/schema.ts` if desired. |
 | 3 | **Reviews** | `ReviewStrip` shows an honest "collecting reviews" state | Pass real reviews: `<ReviewStrip reviews={[…]} />`. **Only then** may `aggregateRating` be added to schema — never fabricate. |
-| 4 | **Instructor / car photo** | `/about` uses an initials avatar (marked `TODO(client)`) | Add a real photo via `astro:assets` (import from `src/assets`, use `<Image>`). Highest-ROI trust element. |
-| 5 | **Social profile URLs** | `src/data/site.ts` → `socials` (all `null` except WhatsApp) | Add real Google Business / Facebook / Instagram / YouTube URLs — they auto-appear in the footer and `sameAs` schema. Omit any that don't exist. |
+| 4 | **Instructor photo** | `/about` uses an initials avatar (marked `TODO(client)`) | Add a real photo via `astro:assets` (import from `src/assets`, use `<Image>`). Highest-ROI trust element. |
+| 4b | **Branded car photo** | Homepage car band is wired to `site.carPhoto` (currently `null`, so nothing renders) | Drop a clean high-res photo into `public/car.jpg` and set `site.carPhoto = '/car.jpg'` — the homepage car band appears automatically. |
+| 5 | **Social profile URLs** | `src/data/site.ts` → `socials` — **YouTube + TikTok are now live**; Google Business / Facebook / Instagram still `null` | Add the remaining real URLs; they auto-appear in the footer + `sameAs` schema. Omit any that don't exist. |
 | 6 | **WhatsApp** | `socials.whatsapp` → `https://wa.me/13478829062` | Confirm the business number is registered on WhatsApp before promoting it. |
 | 7 | **Car for the road test** | Deliberately **not** claimed; FAQ phrased neutrally | Confirm with the owner. DMV requires the candidate to supply a road-legal vehicle. Add an explicit answer only if the school actually provides one. |
 | 8 | **Contact form key** | `src/pages/contact.astro` → `access_key` = `TODO_WEB3FORMS_ACCESS_KEY` | Create a free key at [web3forms.com](https://web3forms.com), paste it in. Until then, tap-to-call / WhatsApp / email fallbacks still work. |
