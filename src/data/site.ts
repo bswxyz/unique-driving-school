@@ -177,7 +177,7 @@ export const site = {
   // yet rather than linking a placeholder (penalty + trust risk).
   socials: {
     googleBusiness: null, // TODO(client): Google Business Profile share link
-    facebook: null,       // TODO(client): Facebook business page URL
+    facebook: 'https://www.facebook.com/woeserworld',
     instagram: null,      // TODO(client): Instagram business handle URL
     youtube: 'https://www.youtube.com/@uniquedrivingschool-nyc',
     tiktok: 'https://www.tiktok.com/@woeser64',

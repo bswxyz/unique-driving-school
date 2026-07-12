@@ -5,7 +5,7 @@ import CheckList from '../components/CheckList.astro';
 import FAQ from '../components/FAQ.astro';
 import CTASection from '../components/CTASection.astro';
 import Icon from '../components/Icon.astro';
-import { site } from '../data/site';
+import { site, link } from '../data/site';
 import {
   localBusiness,
   organization,
@@ -23,11 +23,6 @@ const crumbs = [
   { name: 'Home', href: '/' },
   { name: 'About', href: path },
 ];
-
-const initials = site.owner.name
-  .split(' ')
-  .map((n) => n[0])
-  .join('');
 
 const faqs = [
   {
@@ -99,10 +94,18 @@ const jsonLd = [
       </div>
 
       <aside class="instructor-card">
-        <!-- TODO(client): replace the initials avatar with a real, high-quality photo
-             of Tenzin (and/or the training car). A real photo is the single highest-ROI
-             trust element on the site. -->
-        <div class="avatar" aria-hidden="true">{initials}</div>
+        <!-- Photo: Tenzin's own Facebook profile photo, supplied by the client.
+             TODO(client): swap in a clearer studio headshot anytime (drop into
+             public/photos/ and update the src) for an even stronger first impression. -->
+        <img
+          class="instructor-photo"
+          src={link('/photos/tenzin.jpg')}
+          alt={`${site.owner.name}, ${site.owner.role} at ${site.name}`}
+          width="600"
+          height="648"
+          loading="lazy"
+          decoding="async"
+        />
         <p class="instructor-name">{site.owner.name}</p>
         <p class="instructor-role">{site.owner.credential}</p>
         <div class="instructor-seal">
@@ -134,19 +137,15 @@ const jsonLd = [
     box-shadow: var(--shadow-sm);
     text-align: center;
   }
-  .avatar {
-    width: 96px;
-    height: 96px;
-    margin: 0 auto 1rem;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: linear-gradient(150deg, var(--navy-700), var(--navy-950));
-    color: var(--accent);
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 2rem;
-    letter-spacing: 0.02em;
+  .instructor-photo {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: 50% 32%;
+    border-radius: var(--radius-lg);
+    margin-bottom: 1.1rem;
+    background: var(--navy-050);
+    box-shadow: var(--shadow-sm);
   }
   .instructor-name {
     font-family: var(--font-display);
