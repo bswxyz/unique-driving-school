@@ -69,6 +69,32 @@ export interface ServiceEntry {
   summary: string;
   /** Emoji/icon key used by ServiceCard */
   icon: string;
+  /** Display price for cards (e.g. '$50', 'Packages from $250'). Omit if none. */
+  priceLabel?: string;
+  /** Numeric price for Course JSON-LD `offers.price` (single-price services only). */
+  price?: number;
+}
+
+export interface Package {
+  lessons: number;
+  price: number;
+}
+
+export interface FeeItem {
+  label: string;
+  price: number;
+  note?: string;
+}
+
+export interface PhotoEntry {
+  /** Public path, e.g. '/photos/classroom.jpg' */
+  src: string;
+  /** Real, descriptive alt text (required for accessibility) */
+  alt: string;
+  /** Short caption shown under the photo */
+  caption: string;
+  /** Optional aspect hint for layout ('wide' spans the row) */
+  wide?: boolean;
 }
 
 const RAW_PHONE = '3478829062';
@@ -122,11 +148,14 @@ export const site = {
     days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
   },
 
-  // --- BRAND CAR PHOTO ---
-  // TODO(client): send a clean, high-res photo of the branded training car.
-  // Save it to public/car.jpg (or .webp) and set this to '/car.jpg'. The homepage
-  // car band renders automatically once this is set (nothing shows while null).
-  carPhoto: null as string | null,
+  // --- PHOTOS ("See inside Unique" gallery) --------------------------------
+  // TODO(client): drop real photo files into public/photos/ and add entries here.
+  // The homepage gallery renders ONLY the photos listed below (empty = hidden),
+  // so nothing broken ever shows. Suggested set (files the client wants shown):
+  //   { src: '/photos/car.jpg',       alt: 'The branded Unique Driving School training car parked on a Woodside street.', caption: 'Learn on the road in our clearly-marked training car.', wide: true },
+  //   { src: '/photos/classroom.jpg', alt: 'The Unique Driving School classroom in Woodside with seating for the 5-hour pre-licensing class.', caption: 'Our Woodside classroom for the 5-hour class.' },
+  //   { src: '/photos/sign.jpg',      alt: 'The Unique Driving School street sign listing 5, 10 and 15-lesson packages in Woodside, Queens.', caption: 'Find us on 68th Street in Woodside.' },
+  photos: [] as PhotoEntry[],
 
   // --- CORE DIFFERENTIATOR: multilingual instruction ---
   languages: [
@@ -180,6 +209,8 @@ export const site = {
       title: '5-Hour Pre-Licensing Course',
       summary: 'The state-required class before your road test. We issue your MV-278 certificate.',
       icon: 'certificate',
+      priceLabel: '$50',
+      price: 50,
     },
     {
       slug: 'defensive-driving',
@@ -187,6 +218,8 @@ export const site = {
       title: '6-Hour Defensive Driving Course',
       summary: 'Lower your car insurance 10% for 3 years and reduce up to 4 points toward a suspension.',
       icon: 'shield',
+      priceLabel: '$40',
+      price: 40,
     },
     {
       slug: 'driving-lessons',
@@ -194,8 +227,35 @@ export const site = {
       title: 'Behind-the-Wheel Driving Lessons',
       summary: 'Patient road lessons for beginners and nervous drivers. 5, 10 & 15-lesson packages.',
       icon: 'wheel',
+      priceLabel: 'Packages from $250',
     },
   ] as ServiceEntry[],
+
+  // --- PRICING (client's real "List of Service Charges") -------------------
+  // Verified from the school's posted price list. Prices are set by the school
+  // and can change — the copy notes "confirm when you book".
+  pricing: {
+    currency: 'USD',
+    packages: [
+      { lessons: 5, price: 250 },
+      { lessons: 10, price: 400 },
+      { lessons: 15, price: 600 },
+    ] as Package[],
+    // Individual services & fees (in the order they appear on the price list).
+    fees: [
+      { label: 'Highway driving lesson', price: 50, note: '45 minutes each' },
+      { label: '5-hour pre-licensing course', price: 50, note: 'issues your MV-278' },
+      { label: '6-hour defensive driving course', price: 40, note: 'insurance + point reduction' },
+      { label: 'Car provided for your road test', price: 100 },
+      { label: 'Urgent road test (within 7 days)', price: 50, note: 'scheduling help' },
+    ] as FeeItem[],
+    policy: {
+      cancellation:
+        'Appointments must be cancelled at least 24 hours in advance, or the lesson and payment are forfeited.',
+      receipt: 'You get a receipt for every payment.',
+    },
+    note: 'Prices are set by the school and may change — please confirm when you book.',
+  },
 } as const;
 
 // --- Derived helpers (keep NAP logic in one place) ---
@@ -224,6 +284,11 @@ export function whatsappHref(message?: string): string | null {
 /** Non-null social links only — for footer + sameAs schema */
 export function activeSocials(): string[] {
   return Object.values(site.socials).filter((v): v is string => Boolean(v));
+}
+
+/** Format a whole-dollar price, e.g. money(250) -> '$250'. */
+export function money(n: number): string {
+  return `$${n.toLocaleString('en-US')}`;
 }
 
 /** Absolute URL builder for canonicals / og / schema (includes origin + base). */

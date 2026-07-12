@@ -50,6 +50,7 @@ const jsonLd = [
       'NYS-approved 6-hour defensive driving course (Point & Insurance Reduction Program / PIRP). Completing it provides a 10% reduction on the base rate of auto insurance for three years and can reduce up to 4 points that count toward a license suspension.',
     path,
     workload: 'PT6H',
+    price: 40,
   }),
   faqPage(faqs),
   breadcrumbList(crumbs),
@@ -148,7 +149,7 @@ const benefits = [
             'Safe drivers who simply want the 3-year discount',
           ]}
         />
-        <p style="margin-top:1rem"><strong>Pricing:</strong> Call for current pricing</p>
+        <p style="margin-top:1rem"><strong>Price:</strong> <span class="tnums">$40</span> for the full 6-hour course</p>
         <p style="margin-top:0.75rem">
           <a class="btn btn--accent btn--block" href={`tel:${site.phone.tel}`}>Call {site.phone.display}</a>
         </p>

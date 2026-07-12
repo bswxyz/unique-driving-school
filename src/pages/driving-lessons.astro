@@ -6,7 +6,7 @@ import LanguageBand from '../components/LanguageBand.astro';
 import FAQ from '../components/FAQ.astro';
 import CTASection from '../components/CTASection.astro';
 import Icon from '../components/Icon.astro';
-import { site } from '../data/site';
+import { site, money } from '../data/site';
 import { localBusiness, person, course, faqPage, breadcrumbList } from '../lib/schema';
 
 const path = '/driving-lessons';
@@ -19,27 +19,45 @@ const crumbs = [
   { name: 'Driving Lessons', href: path },
 ];
 
+// Prices come from the school's real price list (site.pricing.packages).
+const priceOf = (n: number) => site.pricing.packages.find((p) => p.lessons === n)!.price;
 const packages = [
   {
     name: '5-Lesson Package',
-    lessons: '5 lessons',
+    lessons: 5,
+    price: priceOf(5),
     who: 'Great for brushing up before your road test.',
     features: ['Focus on your weak spots', 'Practice the road-test routine', 'Flexible times, 7 days a week'],
   },
   {
     name: '10-Lesson Package',
-    lessons: '10 lessons',
+    lessons: 10,
+    price: priceOf(10),
     who: 'A solid start for newer drivers.',
     features: ['Build real road confidence', 'Highway, parking &amp; city driving', 'Steady progress at your pace'],
     featured: true,
   },
   {
     name: '15-Lesson Package',
-    lessons: '15 lessons',
+    lessons: 15,
+    price: priceOf(15),
     who: 'Best for first-time drivers starting from zero.',
     features: ['Start from your very first time behind the wheel', 'Complete beginner-to-road-test path', 'Maximum practice and support'],
   },
 ];
+const bestPerLesson = Math.min(...packages.map((p) => p.price / p.lessons));
+// Among packages tied at the best per-lesson rate, badge only the one with the
+// most lessons, so exactly one card reads "best value".
+const bestValueLessons = Math.max(
+  ...packages.filter((p) => p.price / p.lessons === bestPerLesson).map((p) => p.lessons),
+);
+// Precompute per-lesson + best-value here (frontmatter TS) so the template has
+// no `<`/`<=` comparisons — Astro's JSX parser mis-reads those as tags.
+const pkgCards = packages.map((p) => ({
+  ...p,
+  perLesson: p.price / p.lessons,
+  bestValue: p.price / p.lessons === bestPerLesson && p.lessons === bestValueLessons,
+}));
 
 const faqs = [
   {
@@ -52,11 +70,11 @@ const faqs = [
   },
   {
     q: 'Which lesson package is right for me?',
-    a: 'It depends on your experience. First-time drivers usually choose more lessons, while drivers who just need road-test practice choose fewer. Call us and we’ll honestly recommend what fits you — and give you current pricing.',
+    a: 'It depends on your experience. First-time drivers usually choose more lessons, while drivers who just need road-test practice choose fewer. Full pricing is listed on this page, and you can always call us for an honest recommendation.',
   },
   {
-    q: 'What do I need to bring on road-test day?',
-    a: 'For a New York road test you’ll need your original, unexpired photo learner permit, your MV-278 pre-licensing certificate, and a registered, inspected and insured vehicle in safe condition. Call us about road-test day and we’ll walk you through exactly what you need.',
+    q: 'Do you provide a car for the road test?',
+    a: 'Yes. If you don’t have your own car for the DMV road test, we can provide one for $100. You’ll still need your original unexpired photo learner permit and a valid MV-278 pre-licensing certificate. We can also help you get an urgent road-test appointment (within 7 days) for $50 — call us and we’ll walk you through it.',
   },
 ];
 
@@ -69,6 +87,11 @@ const jsonLd = [
       'One-on-one behind-the-wheel driving lessons for beginner to advanced drivers in Woodside and Jackson Heights, Queens. Typically 45–60 minute lessons; 5, 10 and 15-lesson packages available. Learner-permit test help and road-test preparation, offered in multiple languages.',
     path,
     workload: 'PT1H',
+    priceRange: {
+      low: Math.min(...site.pricing.packages.map((p) => p.price)),
+      high: Math.max(...site.pricing.packages.map((p) => p.price)),
+      count: site.pricing.packages.length,
+    },
   }),
   faqPage(faqs),
   breadcrumbList(crumbs),
@@ -124,29 +147,54 @@ const jsonLd = [
     <div class="container">
       <div class="section-head center">
         <p class="eyebrow">Lesson packages</p>
-        <h2>Choose a package that fits you</h2>
-        <p class="lead">Pick the number of lessons that matches your experience. Call us for current pricing — we’ll recommend what’s right for you, honestly.</p>
+        <h2>Simple, upfront pricing</h2>
+        <p class="lead">Pick the number of lessons that matches your experience — the price is right here. Not sure which fits? Call us and we’ll recommend honestly.</p>
       </div>
       <div class="card-list cols-3">
         {
-          packages.map((p) => (
+          pkgCards.map((p) => (
             <article class:list={['pkg-card', { featured: p.featured }]}>
-              {p.featured && <span class="pkg-flag">For newer drivers</span>}
+              {p.featured && <span class="pkg-flag">Most popular</span>}
               <h3 class="pkg-name">{p.name}</h3>
-              <p class="pkg-lessons tnums">{p.lessons}</p>
+              <p class="pkg-price tnums">
+                {money(p.price)}
+                <span class="pkg-per">
+                  {money(p.perLesson)}/lesson{p.bestValue ? ' · best value' : ''}
+                </span>
+              </p>
+              <p class="pkg-lessons tnums">{p.lessons} lessons</p>
               <p class="pkg-who">{p.who}</p>
               <CheckList items={p.features} />
-              <p class="pkg-price">Call for current pricing</p>
               <a class="btn btn--accent btn--block" href={`tel:${site.phone.tel}`}>
-                <Icon name="phone" size={18} /> Call {site.phone.display}
+                <Icon name="phone" size={18} /> Call <span class="pkg-tel tnums">{site.phone.display}</span>
               </a>
             </article>
           ))
         }
       </div>
+
+      <div class="fees card">
+        <h3 class="fees-title">Other services &amp; fees</h3>
+        <dl class="fees-list">
+          {
+            site.pricing.fees.map((f) => (
+              <div class="fee-row">
+                <dt>
+                  {f.label}
+                  {f.note && <span class="fee-note"> · {f.note}</span>}
+                </dt>
+                <dd class="tnums">{money(f.price)}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <p class="fees-policy">
+          <Icon name="clock" size={16} /> {site.pricing.policy.cancellation} {site.pricing.policy.receipt}
+        </p>
+      </div>
+
       <p class="pkg-note muted">
-        Prices are set by the school — call for the latest. Lessons are typically 45–60
-        minutes each.
+        {site.pricing.note} Lessons are typically 45–60 minutes each.
       </p>
     </div>
   </section>
@@ -192,12 +240,30 @@ const jsonLd = [
     border-radius: var(--radius-pill);
   }
   .pkg-name {
-    font-size: 1.2rem;
+    font-size: 1.15rem;
+  }
+  .pkg-price {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 2rem;
+    line-height: 1.05;
+    color: var(--ink);
+    margin-top: 0.4rem;
+  }
+  .pkg-per {
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--navy-600);
+    margin-top: 0.3rem;
   }
   .pkg-lessons {
     font-weight: 700;
-    color: var(--navy-600);
-    margin-top: 0.1rem;
+    color: var(--ink-muted);
+    font-size: 0.9rem;
+    margin-top: 0.35rem;
   }
   .pkg-who {
     color: var(--ink-soft);
@@ -207,13 +273,68 @@ const jsonLd = [
   .pkg-card :global(.check-list) {
     margin-bottom: 1.25rem;
   }
-  .pkg-price {
-    font-weight: 750;
-    color: var(--ink);
-    margin-bottom: 0.85rem;
-  }
   .pkg-card .btn {
     margin-top: auto;
+  }
+  /* Never let the phone number break mid-digits if the label wraps */
+  .pkg-tel {
+    white-space: nowrap;
+  }
+
+  /* Other services & fees */
+  .fees {
+    margin-top: 1.5rem;
+    padding: 1.5rem 1.6rem;
+  }
+  .fees-title {
+    font-size: 1.1rem;
+    margin-bottom: 0.9rem;
+  }
+  .fees-list {
+    margin: 0;
+    display: grid;
+    gap: 0.1rem;
+  }
+  .fee-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .fee-row:last-child {
+    border-bottom: 0;
+  }
+  .fee-row dt {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .fee-note {
+    color: var(--ink-muted);
+    font-weight: 400;
+    font-size: 0.88rem;
+  }
+  .fee-row dd {
+    margin: 0;
+    font-weight: 750;
+    color: var(--navy-700);
+    white-space: nowrap;
+  }
+  .fees-policy {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.45rem;
+    margin-top: 1.1rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+  }
+  .fees-policy :global(svg) {
+    color: var(--accent-700);
+    flex-shrink: 0;
+    margin-top: 2px;
   }
   .pkg-note {
     margin-top: 1.25rem;

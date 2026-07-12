@@ -106,6 +106,10 @@ const poster = (id: string) => link(`/video/${id}.jpg`);
       frame.loading = 'lazy';
       frame.className = 'yt-frame';
       el.replaceWith(frame);
+      // Keep keyboard/AT focus on the video the user just started (WCAG focus order):
+      // replaceWith() removes the focused facade, so move focus onto the new player.
+      frame.setAttribute('tabindex', '-1');
+      frame.focus();
     });
   });
 </script>

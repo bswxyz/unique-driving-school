@@ -15,6 +15,7 @@ const { service, features = [], tag, featured = false } = Astro.props;
   {tag && <span class="sc-tag">{tag}</span>}
   <span class="sc-icon"><Icon name={service.icon} size={26} /></span>
   <h3 class="sc-title">{service.title}</h3>
+  {service.priceLabel && <p class="sc-price tnums">{service.priceLabel}</p>}
   <p class="sc-summary">{service.summary}</p>
   {
     features.length > 0 && (
@@ -78,7 +79,14 @@ const { service, features = [], tag, featured = false } = Astro.props;
   }
   .sc-title {
     font-size: 1.18rem;
-    margin-bottom: 0.4rem;
+    margin-bottom: 0.25rem;
+  }
+  .sc-price {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--navy-800);
+    margin-bottom: 0.5rem;
   }
   .sc-summary {
     color: var(--ink-soft);

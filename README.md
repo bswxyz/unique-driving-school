@@ -87,8 +87,9 @@ Tokens live in `src/styles/global.css` `:root` — change a color once, it flows
 - JSON-LD per page: `LocalBusiness` (+ Wikidata `additionalType` for driving school),
   `Organization`, `Course`+`Offer`, `FAQPage`, `BreadcrumbList`, `Person`, `WebSite`.
   Validate any page at [Rich Results Test](https://search.google.com/test/rich-results)
-  and the [Schema Validator](https://validator.schema.org/) — expect **zero errors**
-  (Course shows one optional *warning*: "missing price" — intentional; see TODOs).
+  and the [Schema Validator](https://validator.schema.org/) — expect **zero errors**.
+  `Course` `offers.price` is emitted for the 5-hour class ($50) and defensive driving
+  ($40); driving lessons stay package-only (no single fabricated price).
 - `sitemap-index.xml` + `sitemap-0.xml` and a dynamic `robots.txt` are generated on build.
 - Open Graph + Twitter tags + a branded `og-image.jpg` (1200×630).
 
@@ -96,20 +97,19 @@ Tokens live in `src/styles/global.css` `:root` — change a color once, it flows
 
 ## ⚠️ Demo-vs-real gap analysis (what the client must supply before launch)
 
-Everything below is intentionally **not invented**. It is either a clearly-marked
-`TODO(client)` in the code or shown as "Call for current pricing." Nothing here is
-fabricated data.
+Everything below is intentionally **not invented** — either a clearly-marked
+`TODO(client)` in the code or an honest placeholder state. Nothing here is fabricated.
 
-| # | Item | Where | What to do |
+| # | Item | Status / where | What to do |
 |---|------|-------|-----------|
 | 1 | **Real domain** | `src/data/site.ts` → `SITE_ORIGIN` + `BASE_PATH` (demo uses `bswxyz.github.io/unique-driving-school`) | Set `SITE_ORIGIN` to the real domain and `BASE_PATH = ''`. Canonicals, sitemap, OG, and every internal link follow automatically. |
-| 2 | **Prices** | Not shown anywhere; copy says "Call for current pricing" | Add real prices to page copy and to `Course` `offers.price` in `src/lib/schema.ts` if desired. |
+| 2 | ✅ **Prices — DONE** | Real price list is live in `src/data/site.ts` → `pricing` (packages $250/$400/$600; 5-hr $50; DDC $40; car-for-test $100; urgent road test $50; highway lesson $50) — shown on `/driving-lessons`, the service pages, homepage cards, and `Course` `offers.price` | Edit `site.ts` → `pricing` if the school changes prices. |
 | 3 | **Reviews** | `ReviewStrip` shows an honest "collecting reviews" state | Pass real reviews: `<ReviewStrip reviews={[…]} />`. **Only then** may `aggregateRating` be added to schema — never fabricate. |
 | 4 | **Instructor photo** | `/about` uses an initials avatar (marked `TODO(client)`) | Add a real photo via `astro:assets` (import from `src/assets`, use `<Image>`). Highest-ROI trust element. |
-| 4b | **Branded car photo** | Homepage car band is wired to `site.carPhoto` (currently `null`, so nothing renders) | Drop a clean high-res photo into `public/car.jpg` and set `site.carPhoto = '/car.jpg'` — the homepage car band appears automatically. |
-| 5 | **Social profile URLs** | `src/data/site.ts` → `socials` — **YouTube + TikTok are now live**; Google Business / Facebook / Instagram still `null` | Add the remaining real URLs; they auto-appear in the footer + `sameAs` schema. Omit any that don't exist. |
+| 4b | **Photos (car / classroom / sign)** | Homepage "See inside Unique" gallery renders from `site.photos` (empty → section hidden). Drop-in guide: `public/photos/README.md` | Add the real photo files to `public/photos/` and list them in `site.photos` — the gallery appears automatically. |
+| 5 | ✅ **Socials — YouTube + TikTok live** | `src/data/site.ts` → `socials`; Google Business / Facebook / Instagram still `null` | Add the remaining real URLs; they auto-appear in the footer + `sameAs` schema. Omit any that don't exist. |
 | 6 | **WhatsApp** | `socials.whatsapp` → `https://wa.me/13478829062` | Confirm the business number is registered on WhatsApp before promoting it. |
-| 7 | **Car for the road test** | Deliberately **not** claimed; FAQ phrased neutrally | Confirm with the owner. DMV requires the candidate to supply a road-legal vehicle. Add an explicit answer only if the school actually provides one. |
+| 7 | ✅ **Car for the road test — confirmed** | The school provides a car for the DMV road test ($100), now stated in the fees table + a dedicated FAQ | — |
 | 8 | **Contact form key** | `src/pages/contact.astro` → `access_key` = `TODO_WEB3FORMS_ACCESS_KEY` | Create a free key at [web3forms.com](https://web3forms.com), paste it in. Until then, tap-to-call / WhatsApp / email fallbacks still work. |
 
 Geo coordinates (`40.74592, -73.89714`) and the DMV license (`#11949`) are the

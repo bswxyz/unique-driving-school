@@ -1,0 +1,78 @@
+---
+/**
+ * "See inside Unique" — a data-driven photo gallery.
+ * Renders ONLY the photos listed in site.photos, so the section simply doesn't
+ * appear until real photos are supplied (no broken/placeholder images ever ship).
+ * Add entries (car, classroom, street sign) in src/data/site.ts → photos.
+ */
+import { site, link } from '../data/site';
+
+const photos = site.photos;
+---
+{
+  photos.length > 0 && (
+    <section class="section photos-section" id="photos" aria-labelledby="photos-h">
+      <div class="container">
+        <div class="section-head center">
+          <p class="eyebrow">See inside Unique</p>
+          <h2 id="photos-h">Our classroom, our car, our corner of Woodside</h2>
+        </div>
+        <div class="photo-grid">
+          {photos.map((p) => (
+            <figure class:list={['photo', { wide: p.wide }]}>
+              <img src={link(p.src)} alt={p.alt} loading="lazy" decoding="async" />
+              <figcaption>{p.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .photos-section {
+    background: var(--bg-subtle);
+  }
+  .photo-grid {
+    max-width: 980px;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+  .photo {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+  .photo img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    background: var(--bg-tint);
+  }
+  .photo figcaption {
+    color: var(--ink-muted);
+    font-size: 0.9rem;
+    text-align: center;
+  }
+  .photo.wide img {
+    aspect-ratio: 16 / 9;
+  }
+
+  @media (min-width: 700px) {
+    .photo-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .photo.wide {
+      grid-column: 1 / -1;
+    }
+    .photo.wide img {
+      aspect-ratio: 21 / 9;
+    }
+  }
+</style>

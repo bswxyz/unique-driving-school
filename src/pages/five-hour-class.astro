@@ -47,6 +47,7 @@ const jsonLd = [
     path,
     workload: 'PT5H',
     credentialAwarded: 'MV-278 Pre-Licensing Course Completion Certificate',
+    price: 50,
   }),
   faqPage(faqs),
   breadcrumbList(crumbs),
@@ -107,7 +108,7 @@ const jsonLd = [
         <p><strong>You receive:</strong> MV-278 certificate</p>
         <p><strong>Valid:</strong> 1 year from the date issued</p>
         <p><strong>Languages:</strong> English, Hindi, Urdu, Nepali, Bengali, Dzongkha, Tibetan</p>
-        <p><strong>Pricing:</strong> Call for current pricing</p>
+        <p><strong>Price:</strong> <span class="tnums">$50</span></p>
         <p style="margin-top:1rem">
           <a class="btn btn--accent btn--block" href={`tel:${site.phone.tel}`}>Call {site.phone.display}</a>
         </p>

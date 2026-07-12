@@ -28,6 +28,9 @@
   --green: #1c8c5b;
   --green-050: #e3f4ec;
 
+  /* Asphalt — road surface for the Journey road-line + video poster fallback */
+  --asphalt: #22262e;
+
   /* Ink / text */
   --ink: #0f1729;
   --ink-soft: #33415a;

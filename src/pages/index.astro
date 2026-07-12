@@ -6,6 +6,7 @@ import ServiceCard from '../components/ServiceCard.astro';
 import LanguageBand from '../components/LanguageBand.astro';
 import Journey from '../components/Journey.astro';
 import VideoSection from '../components/VideoSection.astro';
+import PhotoGallery from '../components/PhotoGallery.astro';
 import ReviewStrip from '../components/ReviewStrip.astro';
 import MapBlock from '../components/MapBlock.astro';
 import CTASection from '../components/CTASection.astro';
@@ -17,7 +18,7 @@ import {
   emailHref,
   directionsHref,
   fullAddress,
-  link,
+  money,
 } from '../data/site';
 import {
   localBusiness,
@@ -158,27 +159,10 @@ const jsonLd = [
             <li lang={l.code} dir={l.code === 'ur' ? 'rtl' : undefined}>{l.native}</li>
           ))}
         </ul>
-        <p class="hero-price muted">New students welcome · Call for current pricing</p>
+        <p class="hero-price muted">New students welcome · Lesson packages from {money(site.pricing.packages[0].price)}</p>
       </aside>
     </div>
   </section>
-
-  {/* BRAND CAR — renders only once a real photo is supplied (site.carPhoto) */}
-  {site.carPhoto && (
-    <section class="section-tight car-section">
-      <div class="container">
-        <figure class="car-band">
-          <img
-            src={link(site.carPhoto)}
-            alt="The Unique Driving School branded training car, used for on-road driving lessons in Woodside, Queens."
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>Learn on the road in our clearly-marked training car.</figcaption>
-        </figure>
-      </div>
-    </section>
-  )}
 
   <!-- TRUST BADGES -->
   <section class="section-tight trust-section">
@@ -228,6 +212,9 @@ const jsonLd = [
 
   <!-- WATCH & LEARN (real videos) -->
   <VideoSection />
+
+  <!-- SEE INSIDE (photo gallery — renders only when photos are supplied) -->
+  <PhotoGallery />
 
   <!-- REVIEWS -->
   <ReviewStrip />
@@ -408,25 +395,6 @@ const jsonLd = [
   .trust-section {
     background: var(--bg);
     margin-top: -1px;
-  }
-
-  /* BRAND CAR band (only rendered when a real photo is supplied) */
-  .car-band {
-    margin: 0;
-    max-width: 900px;
-    margin-inline: auto;
-  }
-  .car-band img {
-    width: 100%;
-    border-radius: var(--radius-xl);
-    box-shadow: var(--shadow);
-    object-fit: cover;
-  }
-  .car-band figcaption {
-    margin-top: 0.8rem;
-    text-align: center;
-    color: var(--ink-muted);
-    font-size: 0.9rem;
   }
 
   /* SERVICES */

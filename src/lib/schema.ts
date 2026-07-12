@@ -134,11 +134,15 @@ interface CourseOpts {
   workload: string;
   /** e.g. 'MV-278 Pre-Licensing Course Completion Certificate' */
   credentialAwarded?: string;
+  /** Real, client-confirmed price in USD. If a service is package-only, omit it. */
+  price?: number;
+  /** For package-only services: emit an AggregateOffer instead of a single price. */
+  priceRange?: { low: number; high: number; count: number };
 }
 
 /**
- * Course — one per service page. Offer intentionally omits `price` because
- * pricing is a client TODO; we never fabricate numbers.
+ * Course — one per service page. `offers.price` is emitted only when a real,
+ * client-confirmed price is passed; we never fabricate numbers.
  */
 export function course(opts: CourseOpts): Json {
   const instance: Json = {
@@ -148,6 +152,22 @@ export function course(opts: CourseOpts): Json {
     location: { '@type': 'Place', name: site.name, address: postalAddress },
     instructor: { '@id': PERSON_ID },
   };
+  const offer: Json = {
+    '@type': 'Offer',
+    priceCurrency: 'USD',
+    availability: 'https://schema.org/InStock',
+    url: absUrl(opts.path),
+  };
+  if (typeof opts.price === 'number') {
+    offer.price = opts.price;
+  } else if (opts.priceRange) {
+    offer['@type'] = 'AggregateOffer';
+    offer.lowPrice = opts.priceRange.low;
+    offer.highPrice = opts.priceRange.high;
+    offer.offerCount = opts.priceRange.count;
+  } else {
+    offer.description = 'Call for current pricing.';
+  }
   const node: Json = {
     '@type': 'Course',
     name: opts.name,
@@ -156,14 +176,7 @@ export function course(opts: CourseOpts): Json {
     provider: { '@id': BUSINESS_ID },
     inLanguage: site.languages.map((l) => l.code),
     hasCourseInstance: instance,
-    offers: {
-      '@type': 'Offer',
-      // TODO(client): add `price` once confirmed. Left out on purpose.
-      priceCurrency: 'USD',
-      availability: 'https://schema.org/InStock',
-      url: absUrl(opts.path),
-      description: 'Call for current pricing.',
-    },
+    offers: offer,
   };
   if (opts.credentialAwarded) node.educationalCredentialAwarded = opts.credentialAwarded;
   return node;
